@@ -517,6 +517,87 @@ export type Database = {
           },
         ]
       }
+      health_news: {
+        Row: {
+          category: string | null
+          content: string | null
+          created_at: string
+          id: string
+          is_active: boolean | null
+          priority: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string | null
+          content?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          priority?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string | null
+          content?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          priority?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      hospitals: {
+        Row: {
+          address: string | null
+          created_at: string
+          district: string | null
+          emergency_number: string | null
+          hospital_type: string | null
+          id: string
+          is_active: boolean | null
+          latitude: number | null
+          longitude: number | null
+          name: string
+          phone_number: string | null
+          services: string[] | null
+          updated_at: string
+        }
+        Insert: {
+          address?: string | null
+          created_at?: string
+          district?: string | null
+          emergency_number?: string | null
+          hospital_type?: string | null
+          id?: string
+          is_active?: boolean | null
+          latitude?: number | null
+          longitude?: number | null
+          name: string
+          phone_number?: string | null
+          services?: string[] | null
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          created_at?: string
+          district?: string | null
+          emergency_number?: string | null
+          hospital_type?: string | null
+          id?: string
+          is_active?: boolean | null
+          latitude?: number | null
+          longitude?: number | null
+          name?: string
+          phone_number?: string | null
+          services?: string[] | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       notifications: {
         Row: {
           audience: Database["public"]["Enums"]["notification_audience"]
@@ -544,6 +625,48 @@ export type Database = {
           payload?: Json
           scheduled_at?: string | null
           sent_at?: string | null
+        }
+        Relationships: []
+      }
+      outbreaks: {
+        Row: {
+          cases_reported: number | null
+          created_at: string
+          description: string | null
+          disease_name: string
+          district: string
+          id: string
+          is_active: boolean | null
+          reported_date: string
+          severity_level: string | null
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          cases_reported?: number | null
+          created_at?: string
+          description?: string | null
+          disease_name: string
+          district: string
+          id?: string
+          is_active?: boolean | null
+          reported_date?: string
+          severity_level?: string | null
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          cases_reported?: number | null
+          created_at?: string
+          description?: string | null
+          disease_name?: string
+          district?: string
+          id?: string
+          is_active?: boolean | null
+          reported_date?: string
+          severity_level?: string | null
+          status?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
