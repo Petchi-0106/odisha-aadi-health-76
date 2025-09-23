@@ -13,7 +13,8 @@ const Header = () => {
   const languages = [
     { code: 'en' as const, name: 'English', flag: '🇬🇧' },
     { code: 'hi' as const, name: 'हिंदी', flag: '🇮🇳' },
-    { code: 'or' as const, name: 'ଓଡ଼ିଆ', flag: '🏴‍☠️' }
+    { code: 'or' as const, name: 'ଓଡ଼ିଆ', flag: '🏴‍☠️' },
+    { code: 'ta' as const, name: 'தமிழ்', flag: '🇮🇳' }
   ];
 
   const isHomePage = location.pathname === '/';
@@ -46,8 +47,8 @@ const Header = () => {
                 </div>
               </div>
               <div>
-                <h1 className="text-xl font-bold text-foreground">HealthBot Odisha</h1>
-                <p className="text-xs text-muted-foreground">Government of Odisha</p>
+              <h1 className="text-xl font-bold text-foreground">MedAdvisor</h1>
+                <p className="text-xs text-muted-foreground">AI Health Assistant</p>
               </div>
             </Link>
           </div>
@@ -114,7 +115,12 @@ const Header = () => {
             </div>
 
             {/* Emergency Button */}
-            <Button variant="emergency" size="sm" className="flex items-center space-x-1 animate-pulse">
+            <Button 
+              variant="emergency" 
+              size="sm" 
+              className="flex items-center space-x-1 animate-pulse"
+              onClick={() => window.open('tel:108', '_self')}
+            >
               <Phone className="w-4 h-4" />
               <span className="hidden sm:inline">108</span>
             </Button>

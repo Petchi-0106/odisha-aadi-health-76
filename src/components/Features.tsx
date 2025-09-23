@@ -15,7 +15,7 @@ const Features = () => {
     {
       icon: MessageSquare,
       title: "Multilingual AI Chat",
-      description: "Chat in English, Hindi, or Odia with 80%+ accuracy in health responses",
+      description: "Chat in English, Hindi, Odia, or Tamil with 80%+ accuracy in health responses",
       color: "text-health-primary"
     },
     {
@@ -63,15 +63,15 @@ const Features = () => {
   ];
 
   return (
-    <section className="py-20 bg-muted/30">
+    <section id="features" className="py-20 bg-muted/30">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Comprehensive Health Features
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Advanced AI technology designed specifically for rural and semi-urban communities 
-            in Odisha, providing accessible healthcare information and services.
+            Advanced AI technology providing accessible healthcare information and services 
+            with multilingual support for better health outcomes worldwide.
           </p>
         </div>
 

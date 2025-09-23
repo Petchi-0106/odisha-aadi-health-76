@@ -142,7 +142,7 @@ const PersonalizedAIHealthChat = () => {
   // Show loading state until context is initialized
   if (!isInitialized || preferencesLoading) {
     return (
-      <section className="py-20 bg-gradient-to-br from-health-primary/5 via-health-secondary/5 to-health-accent/5">
+      <section id="ai-chatbot" className="py-20 bg-gradient-to-br from-health-primary/5 via-health-secondary/5 to-health-accent/5">
         <div className="container mx-auto px-4 flex items-center justify-center min-h-[400px]">
           <div className="text-center">
             <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-health-primary" />

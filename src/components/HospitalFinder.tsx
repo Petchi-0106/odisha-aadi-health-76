@@ -94,7 +94,7 @@ const HospitalFinder = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <section className="py-16 bg-gradient-to-br from-health-primary/5 via-health-secondary/5 to-health-accent/5">
+      <section id="hospital-finder" className="py-16 bg-gradient-to-br from-health-primary/5 via-health-secondary/5 to-health-accent/5">
         <div className="container mx-auto px-4">
           {/* Page Header with Navigation */}
           <motion.div
@@ -109,7 +109,7 @@ const HospitalFinder = () => {
               </h2>
             </div>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Search for hospitals, emergency services, and specialized care in Odisha
+              Search for hospitals, emergency services, and specialized care
             </p>
             
             {/* Quick Navigation */}

@@ -12,12 +12,12 @@ const Hero = () => {
             <div className="space-y-4">
               <div className="inline-flex items-center px-3 py-1 rounded-full bg-health-primary/10 text-health-primary text-sm font-medium">
                 <Shield className="w-4 h-4 mr-2" />
-                Government of Odisha Initiative
+                AI-Powered Health Platform
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-                AI-Powered{" "}
+                Your Personal{" "}
                 <span className="bg-gradient-to-r from-health-primary to-health-secondary bg-clip-text text-transparent">
-                  Health Assistant
+                  MedAdvisor
                 </span>
               </h1>
               <p className="text-lg text-muted-foreground max-w-lg">
@@ -29,11 +29,20 @@ const Hero = () => {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button variant="health" size="lg" className="flex items-center space-x-2">
+              <Button 
+                variant="health" 
+                size="lg" 
+                className="flex items-center space-x-2"
+                onClick={() => document.getElementById('ai-chatbot')?.scrollIntoView({ behavior: 'smooth' })}
+              >
                 <MessageCircle className="w-5 h-5" />
                 <span>Start Chat</span>
               </Button>
-              <Button variant="outline" size="lg">
+              <Button 
+                variant="outline" 
+                size="lg"
+                onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
+              >
                 Learn More
               </Button>
             </div>
@@ -45,7 +54,7 @@ const Hero = () => {
                 <div className="text-sm text-muted-foreground">Accuracy Rate</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-health-secondary">3</div>
+                <div className="text-2xl font-bold text-health-secondary">4</div>
                 <div className="text-sm text-muted-foreground">Languages</div>
               </div>
               <div className="text-center">
