@@ -1328,6 +1328,42 @@ export type Database = {
           },
         ]
       }
+      vaccines: {
+        Row: {
+          age_group: string
+          created_at: string
+          description: string | null
+          doses_required: number | null
+          id: string
+          interval_days: number | null
+          is_active: boolean | null
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          age_group: string
+          created_at?: string
+          description?: string | null
+          doses_required?: number | null
+          id?: string
+          interval_days?: number | null
+          is_active?: boolean | null
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          age_group?: string
+          created_at?: string
+          description?: string | null
+          doses_required?: number | null
+          id?: string
+          interval_days?: number | null
+          is_active?: boolean | null
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       leaderboard: {

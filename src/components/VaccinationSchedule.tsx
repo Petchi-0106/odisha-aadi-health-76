@@ -131,16 +131,18 @@ const VaccinationSchedule = () => {
                 <div className="grid gap-4">
                   {vaccinesLoading ? (
                     <div className="text-center py-8">Loading vaccination data...</div>
-                  ) : vaccinesData && vaccinesData.length > 0 ? (
+                  ) : vaccinesData && Array.isArray(vaccinesData) && vaccinesData.length > 0 ? (
                     // Show real vaccine data filtered by age group
                     vaccinesData
-                      .filter(vaccine => {
-                        if (selectedAge === "newborn") return vaccine.age_group?.toLowerCase().includes("birth") || vaccine.age_group?.toLowerCase().includes("newborn");
-                        if (selectedAge === "infant") return vaccine.age_group?.toLowerCase().includes("infant") || vaccine.age_group?.toLowerCase().includes("child") || vaccine.age_group?.toLowerCase().includes("weeks") || vaccine.age_group?.toLowerCase().includes("months");
-                        if (selectedAge === "adult") return vaccine.age_group?.toLowerCase().includes("adult") || vaccine.age_group?.toLowerCase().includes("18");
+                      .filter((vaccine: any) => {
+                        if (!vaccine || typeof vaccine !== 'object') return false;
+                        const ageGroup = vaccine.age_group || '';
+                        if (selectedAge === "newborn") return ageGroup.toLowerCase().includes("birth") || ageGroup.toLowerCase().includes("newborn");
+                        if (selectedAge === "infant") return ageGroup.toLowerCase().includes("infant") || ageGroup.toLowerCase().includes("child") || ageGroup.toLowerCase().includes("weeks") || ageGroup.toLowerCase().includes("months");
+                        if (selectedAge === "adult") return ageGroup.toLowerCase().includes("adult") || ageGroup.toLowerCase().includes("18");
                         return true;
                       })
-                      .map((vaccination, index) => (
+                      .map((vaccination: any, index: number) => (
                         <Card key={vaccination.id || index} className="hover:shadow-md transition-shadow">
                           <CardContent className="p-4">
                             <div className="flex items-center justify-between">
@@ -149,13 +151,13 @@ const VaccinationSchedule = () => {
                                   <Syringe className="w-5 h-5 text-health-primary" />
                                 </div>
                                 <div className="flex-1">
-                                  <h4 className="font-semibold text-lg">{vaccination.name}</h4>
-                                  <p className="text-sm text-muted-foreground mb-1">{vaccination.description}</p>
+                                  <h4 className="font-semibold text-lg">{vaccination.name || 'Unknown Vaccine'}</h4>
+                                  <p className="text-sm text-muted-foreground mb-1">{vaccination.description || 'No description available'}</p>
                                   <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                                     <Clock className="w-4 h-4" />
-                                    <span>Age group: {vaccination.age_group}</span>
+                                    <span>Age group: {vaccination.age_group || 'Not specified'}</span>
                                   </div>
-                                  {vaccination.doses_required > 1 && (
+                                  {vaccination.doses_required && vaccination.doses_required > 1 && (
                                     <div className="flex items-center space-x-2 text-sm text-muted-foreground mt-1">
                                       <Syringe className="w-4 h-4" />
                                       <span>{vaccination.doses_required} doses required</span>
