@@ -9,6 +9,7 @@ import AppointmentScheduler from "@/components/AppointmentScheduler";
 import MedicalHistory from "@/components/MedicalHistory";
 import SMSWhatsAppIntegration from "@/components/SMSWhatsAppIntegration";
 import EmergencyServices from "@/components/EmergencyServices";
+import HospitalFinder from "@/components/HospitalFinder";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -19,6 +20,7 @@ const Index = () => {
       <Features />
       <SafeModernAIHealthChat />
       <AppointmentScheduler />
+      <HospitalFinder />
       <DiseaseInfo />
       <VaccinationSchedule />
       <VaccinationReminders />

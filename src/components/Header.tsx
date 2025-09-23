@@ -33,6 +33,9 @@ const Header = () => {
             <a href="#chatbot" className="text-sm font-medium hover:text-health-primary transition-colors">
               AI Chatbot
             </a>
+            <a href="/hospitals" className="text-sm font-medium hover:text-health-primary transition-colors">
+              Find Hospitals
+            </a>
             <a href="#diseases" className="text-sm font-medium hover:text-health-primary transition-colors">
               Disease Info
             </a>

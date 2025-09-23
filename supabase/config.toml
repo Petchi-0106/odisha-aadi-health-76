@@ -1,1 +1,4 @@
 project_id = "jhsuymkgeplbvongcyxz"
+
+[functions.hospital-search]
+verify_jwt = false

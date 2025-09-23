@@ -33,11 +33,38 @@ serve(async (req) => {
       supabase.from('outbreaks').select('*').eq('is_active', true).limit(3)
     ])
 
+    // Fetch nearby hospitals if location is provided
+    let nearbyHospitals = []
+    if (location) {
+      try {
+        const hospitalResponse = await fetch(`${supabaseUrl}/functions/v1/hospital-search`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${supabaseKey}`
+          },
+          body: JSON.stringify({
+            district: location.split(',')[0]?.trim(),
+            state: 'Odisha',
+            emergency_only: false
+          })
+        })
+        
+        if (hospitalResponse.ok) {
+          const hospitalData = await hospitalResponse.json()
+          nearbyHospitals = hospitalData.hospitals?.slice(0, 5) || []
+        }
+      } catch (error) {
+        console.log('Could not fetch hospital data:', error)
+      }
+    }
+
     // Prepare context for AI
     const healthContext = {
       currentAlerts: outbreaks.data || [],
       availableVaccines: vaccines.data || [],
       recentNews: healthNews.data || [],
+      nearbyHospitals: nearbyHospitals,
       userLocation: location || 'Odisha, India'
     }
 
@@ -56,6 +83,7 @@ CURRENT HEALTH CONTEXT:
 Active Disease Outbreaks: ${JSON.stringify(healthContext.currentAlerts)}
 Available Vaccines: ${JSON.stringify(healthContext.availableVaccines)}
 Recent Health News: ${JSON.stringify(healthContext.recentNews)}
+Nearby Hospitals: ${JSON.stringify(healthContext.nearbyHospitals)}
 
 EMERGENCY NUMBERS:
 - Medical Emergency: 108
