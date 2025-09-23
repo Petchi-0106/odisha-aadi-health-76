@@ -44,31 +44,31 @@ const translations: Translation = {
   'chat.placeholder': {
     en: 'Ask about health, symptoms, or diseases...',
     hi: 'स्वास्थ्य, लक्षण या बीमारियों के बारे में पूछें...',
-    ta: 'উগাল্নল্, অরিকুরিগল্ অল্লতু নোয়গল্ পররি কেল্উঙ্গল্...',
+    ta: 'உगाल्নळ्, अरिकुरिगळ् अल्लतु नोयगळ् पऱरि केळउुंगळ्...',
     od: 'ସ୍ୱାସ୍ଥ୍ୟ, ଲକ୍ଷଣ କିମ୍ବା ରୋଗ ବିଷୟରେ ପଚାରନ୍ତୁ...'
   },
   'chat.title': {
     en: 'Personalized AI Health Assistant',
     hi: 'व्यक्तिगत AI स्वास्थ्य सहायक',
-    ta: 'তনিপ্পয়নাক্কপ্পট্ট AI উগাল্নল্ উতবিয়াল্র্',
+    ta: 'தனிப्पयनाक्कप्पट्ट AI உगाल्नळ् उतवियाळर्',
     od: 'ବ୍ୟକ୍ତିଗତ AI ସ୍ୱାସ୍ଥ୍ୟ ସହାୟକ'
   },
   'chat.status.online': {
     en: 'Online & Personalized',
     hi: 'ऑनलाइन और व्यक्तिगत',
-    ta: 'অনলৈন & তনিপ্পয়নাক্কপ্পট্ট',
+    ta: 'ऑनलैन & தनিप्पयনाक्कप्पट्ट',
     od: 'ଅନଲାଇନ ଏବଂ ବ୍ୟକ୍ତିଗତ'
   },
   'chat.thinking': {
     en: 'Analyzing based on your health profile...',
     hi: 'आपकी स्वास्थ्य प्रोफ़ाइल के आधार पर विश्लेषण कर रहा है...',
-    ta: 'উঙ্গল् উগাল্নল্ সুয়বিবরত্তিন্ অডিপ্পডৈয়িল্ পকুপ্পায়বু সেয়গিরতু...',
+    ta: 'உंगळ् उगाल्नळ् सुयविवरत्तिन् अडिप्पडैयिळ् पकुप्पायवु सेयगिरतु...',
     od: 'ଆପଣଙ୍କ ସ୍ୱାସ୍ଥ୍ୟ ପ୍ରୋଫାଇଲ ଆଧାରରେ ବିଶ୍ଲେଷଣ କରୁଛି...'
   },
   'chat.greeting': {
     en: 'Get health guidance tailored to your medical history, location, and preferences.',
     hi: 'अपने चिकित्सा इतिहास, स्थान और प्राथमिकताओं के अनुरूप स्वास्थ्य मार्गदर्शन प्राप्त करें।',
-    ta: 'উঙ্গল্ মরুত্তুব বরলারু, ইডম্ মররুম্ বিরুপ্পত্তেরবুক্কু এরপ উগাল্নল্ বঝিকাট্টুতলৈপ্ পেরুঙ্গল্।',
+    ta: 'உंगळ् मरुत्तुव वरलारु, इडम् मऱऱुम् विरुप्पत्तेरवुक्कु एरप उगाल्نळ् वऴिकाट्टुतळैप् पेरुंगळ्।',
     od: 'ଆପଣଙ୍କ ଚିକିତ୍ସା ଇତିହାସ, ସ୍ଥାନ ଏବଂ ପସନ୍ଦ ଅନୁଯାୟୀ ସ୍ୱାସ୍ଥ୍ୟ ମାର୍ଗଦର୍ଶନ ପାଆନ୍ତୁ।'
   },
 
@@ -114,11 +114,11 @@ const translations: Translation = {
   },
 
   // Language Settings
-  'language.title': { en: 'Language & Voice', hi: 'भाषा और आवाज़', ta: 'মোঝি মররুম্ কুরল্', od: 'ଭାଷା ଏବଂ ସ୍ୱର' },
-  'language.select': { en: 'Language', hi: 'भाषा', ta: 'মোঝি', od: 'ଭାଷା' },
-  'language.english': { en: 'English', hi: 'अंग्रेज़ी', ta: 'আঙ্গিলম্', od: 'ଇଂରାଜୀ' },
-  'language.hindi': { en: 'Hindi', hi: 'हिंदी', ta: 'ইন্তি', od: 'ହିନ୍ଦୀ' },
-  'language.tamil': { en: 'Tamil', hi: 'तमिल', ta: 'তমিঝ্', od: 'ତାମିଲ' },
+  'language.title': { en: 'Language & Voice', hi: 'भाषा और आवाज़', ta: 'मोऴि मऱऱुम् कुरळ्', od: 'ଭାଷା ଏବଂ ସ୍ୱର' },
+  'language.select': { en: 'Language', hi: 'भाषा', ta: 'मोऴि', od: 'ଭାଷା' },
+  'language.english': { en: 'English', hi: 'अंग्रेज़ी', ta: 'आंगिलम्', od: 'ଇଂରାଜୀ' },
+  'language.hindi': { en: 'Hindi', hi: 'हिंदी', ta: 'इन्दि', od: 'ହିନ୍ଦୀ' },
+  'language.tamil': { en: 'Tamil', hi: 'तमिल', ta: 'तमिऴ्', od: 'ତାମିଲ' },
 
   // Voice Commands
   'voice.listening': { en: 'Listening...', hi: 'सुन रहा है...', ta: 'কেট্কিরতু...', od: 'ଶୁଣୁଛି...' },
@@ -131,13 +131,13 @@ const translations: Translation = {
   'emergency.call': {
     en: 'Call 108 - Medical Emergency',
     hi: '108 कॉल करें - चिकित्सा आपातकाल',
-    ta: '108 ই অঝৈক্কবুম্ - মরুত্তুব অবসরনিলৈ',
+    ta: '108 ई अऴैक्कवुम् - मरुत्तुव अवसरनिळै',
     od: '108 କୁ କଲ କରନ୍ତୁ - ଚିକିତ୍ସା ଜରୁରୀକାଳୀନ'
   },
   'emergency.numbers': {
     en: 'Emergency Contacts',
     hi: 'आपातকालीन संपর्क',
-    ta: 'অবসর তোন্দর্বুগল্',
+    ta: 'अवसर तोंदर्वुगळ्',
     od: 'ଜରୁରୀକାଳୀନ ଯୋଗାଯୋଗ'
   },
   'emergency.medical': { en: 'Medical Emergency:', hi: 'चिकित্सा आपातকाल:', ta: 'মরুত্তুব অবসরনিলৈ:', od: 'ଚିକିତ୍ସା ଜରୁରୀକାଳୀନ:' },
