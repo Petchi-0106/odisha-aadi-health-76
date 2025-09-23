@@ -47,14 +47,14 @@ const DiseaseInfo = () => {
     ...(healthNews || []).map(news => ({
       title: news.title,
       date: new Date(news.created_at).toLocaleDateString(),
-      severity: news.priority === 1 ? "High" : news.priority === 2 ? "Medium" : "Low",
+      severity: news.priority === 'high' ? "High" : news.priority === 'medium' ? "Medium" : "Low",
       description: news.content,
       category: news.category
     })),
     ...(outbreaks || []).map(outbreak => ({
       title: `${outbreak.disease_name} Outbreak in ${outbreak.district}`,
       date: new Date(outbreak.reported_date).toLocaleDateString(),
-      severity: outbreak.severity_level >= 3 ? "High" : "Medium",
+      severity: outbreak.severity_level === 'high' ? "High" : "Medium",
       description: `${outbreak.cases_reported || 0} cases reported. Status: ${outbreak.status}. ${outbreak.description || ''}`,
       category: "Disease Outbreak"
     }))

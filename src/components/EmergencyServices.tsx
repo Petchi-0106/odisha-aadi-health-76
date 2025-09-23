@@ -229,16 +229,16 @@ const EmergencyServices = () => {
                                 <span>{hospital.address}</span>
                                 {hospital.district && <span className="text-health-primary font-medium">({hospital.district})</span>}
                               </div>
-                              {hospital.phone && (
+                              {hospital.phone_number && (
                                 <div className="flex items-center space-x-2">
                                   <Phone className="w-4 h-4" />
-                                  <span>{hospital.phone}</span>
+                                  <span>{hospital.phone_number}</span>
                                 </div>
                               )}
-                              {hospital.emergency_phone && (
+                              {hospital.emergency_number && (
                                 <div className="flex items-center space-x-2">
                                   <AlertTriangle className="w-4 h-4" />
-                                  <span>Emergency: {hospital.emergency_phone}</span>
+                                  <span>Emergency: {hospital.emergency_number}</span>
                                 </div>
                               )}
                             </div>
@@ -258,7 +258,7 @@ const EmergencyServices = () => {
                           </div>
                           
                           <div className="flex flex-col space-y-2 ml-4">
-                            <Button variant="health" size="sm" onClick={() => window.open(`tel:${hospital.phone || hospital.emergency_phone}`)}>
+                            <Button variant="health" size="sm" onClick={() => window.open(`tel:${hospital.phone_number || hospital.emergency_number}`)}>
                               <Phone className="w-4 h-4 mr-1" />
                               Call
                             </Button>
