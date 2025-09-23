@@ -29,7 +29,8 @@ const PersonalizedAIHealthChat = () => {
     updateChatSession,
     getCurrentSession,
     getUserContext,
-    isLoading: preferencesLoading
+    isLoading: preferencesLoading,
+    updateProfile
   } = useUserPreferences();
 
   const {
@@ -85,12 +86,12 @@ const PersonalizedAIHealthChat = () => {
     }
   }, [preferencesLoading, currentSessionId, isInitialized, userProfile.name]);
 
-  // Update language when user preference changes
+  // Keep profile preference in sync with current UI language
   useEffect(() => {
     if (userProfile.preferredLanguage !== language) {
-      setLanguage(userProfile.preferredLanguage);
+      updateProfile({ preferredLanguage: language });
     }
-  }, [userProfile.preferredLanguage, language, setLanguage]);
+  }, [language, userProfile.preferredLanguage, updateProfile]);
 
   // Load messages from current session
   useEffect(() => {
