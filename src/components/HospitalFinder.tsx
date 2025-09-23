@@ -3,9 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Search, MapPin, Phone, Ambulance, Clock, Star } from "lucide-react";
+import { Search, MapPin, Phone, Ambulance, Clock, Star, ArrowLeft, Home, Filter, SortAsc } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { Link } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import Header from "./Header";
 
 interface Hospital {
   name: string;
@@ -89,24 +92,61 @@ const HospitalFinder = () => {
   };
 
   return (
-    <section className="py-16 bg-gradient-to-br from-health-primary/5 via-health-secondary/5 to-health-accent/5">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-health-primary mb-4">
-            Find Nearby Hospitals
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Search for hospitals, emergency services, and specialized care in Odisha
-          </p>
-        </div>
+    <div className="min-h-screen bg-background">
+      <Header />
+      <section className="py-16 bg-gradient-to-br from-health-primary/5 via-health-secondary/5 to-health-accent/5">
+        <div className="container mx-auto px-4">
+          {/* Page Header with Navigation */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center mb-12"
+          >
+            <div className="flex items-center justify-center space-x-2 mb-4">
+              <MapPin className="w-8 h-8 text-health-primary animate-bounce" />
+              <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-health-primary to-health-secondary bg-clip-text text-transparent">
+                Find Nearby Hospitals
+              </h2>
+            </div>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Search for hospitals, emergency services, and specialized care in Odisha
+            </p>
+            
+            {/* Quick Navigation */}
+            <div className="flex items-center justify-center space-x-4 mt-6">
+              <Link to="/">
+                <Button variant="outline" className="flex items-center space-x-2 hover:bg-health-primary hover:text-white transition-all">
+                  <Home className="w-4 h-4" />
+                  <span>Back to Home</span>
+                </Button>
+              </Link>
+              <Button 
+                variant="emergency" 
+                onClick={() => window.open('tel:108', '_self')}
+                className="flex items-center space-x-2 animate-pulse"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Call 108</span>
+              </Button>
+            </div>
+          </motion.div>
 
         {/* Search Controls */}
-        <div className="max-w-4xl mx-auto mb-8">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="max-w-4xl mx-auto mb-8"
+        >
+          <Card className="shadow-lg border-health-primary/20 hover:shadow-xl transition-shadow">
+            <CardHeader className="bg-gradient-to-r from-health-primary/10 to-health-secondary/10">
+              <CardTitle className="flex items-center gap-2 text-health-primary">
                 <Search className="w-5 h-5" />
                 Hospital Search
+                <Badge variant="outline" className="ml-auto">
+                  <Filter className="w-3 h-3 mr-1" />
+                  Advanced Search
+                </Badge>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -137,21 +177,22 @@ const HospitalFinder = () => {
                 </div>
               </div>
               
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-4 flex-wrap">
                 <label className="flex items-center space-x-2">
                   <input
                     type="checkbox"
                     checked={emergencyOnly}
                     onChange={(e) => setEmergencyOnly(e.target.checked)}
-                    className="rounded"
+                    className="rounded border-health-primary focus:ring-health-primary"
                   />
-                  <span className="text-sm">Emergency services only</span>
+                  <span className="text-sm font-medium">Emergency services only</span>
                 </label>
                 
                 <Button 
                   onClick={searchHospitals}
                   disabled={loading}
-                  className="ml-auto"
+                  variant="health"
+                  className="ml-auto px-6 py-2 shadow-lg hover:shadow-xl transition-all"
                 >
                   {loading ? (
                     <>
@@ -168,42 +209,65 @@ const HospitalFinder = () => {
               </div>
             </CardContent>
           </Card>
-        </div>
+        </motion.div>
 
         {/* Results */}
-        {hospitals.length > 0 && (
-          <div className="max-w-6xl mx-auto">
-            <h3 className="text-2xl font-semibold text-health-primary mb-6">
-              Search Results ({hospitals.length} hospitals found)
-            </h3>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {hospitals.map((hospital, index) => (
-                <Card key={index} className="hover:shadow-lg transition-shadow">
-                  <CardHeader>
-                    <CardTitle className="text-lg line-clamp-2">
-                      {hospital.name}
-                    </CardTitle>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <MapPin className="w-4 h-4" />
-                      {hospital.district}, {hospital.state}
-                    </div>
-                  </CardHeader>
+        <AnimatePresence>
+          {hospitals.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="max-w-6xl mx-auto"
+            >
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="text-2xl font-semibold text-health-primary flex items-center space-x-2">
+                  <MapPin className="w-6 h-6" />
+                  <span>Search Results ({hospitals.length} hospitals found)</span>
+                </h3>
+                <Button variant="outline" size="sm" className="flex items-center space-x-1">
+                  <SortAsc className="w-4 h-4" />
+                  <span>Sort by Distance</span>
+                </Button>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {hospitals.map((hospital, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                  >
+                    <Card className="hover:shadow-lg transition-all duration-300 border-health-primary/20 hover:border-health-primary/50 h-full">
+                      <CardHeader className="pb-3">
+                        <CardTitle className="text-lg line-clamp-2 text-health-primary">
+                          {hospital.name}
+                        </CardTitle>
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                          <MapPin className="w-4 h-4" />
+                          {hospital.district}, {hospital.state}
+                        </div>
+                      </CardHeader>
                   
                   <CardContent className="space-y-4">
                     {/* Hospital Category & Care Type */}
                     <div className="flex flex-wrap gap-2">
                       {hospital.category && (
-                        <Badge variant="secondary">{hospital.category}</Badge>
+                        <Badge variant="secondary" className="bg-health-primary/10 text-health-primary border-health-primary/20">
+                          {hospital.category}
+                        </Badge>
                       )}
                       {hospital.care_type && (
-                        <Badge variant="outline">{hospital.care_type}</Badge>
+                        <Badge variant="outline" className="border-health-secondary text-health-secondary">
+                          {hospital.care_type}
+                        </Badge>
                       )}
                     </div>
 
                     {/* Address */}
                     {hospital.address && (
-                      <p className="text-sm text-muted-foreground line-clamp-2">
+                      <p className="text-sm text-muted-foreground line-clamp-2 bg-muted/30 p-2 rounded">
                         {hospital.address}
                       </p>
                     )}
@@ -211,7 +275,7 @@ const HospitalFinder = () => {
                     {/* Specialties */}
                     {hospital.specialties && (
                       <div>
-                        <p className="text-sm font-medium mb-1">Specialties:</p>
+                        <p className="text-sm font-medium mb-1 text-health-primary">Specialties:</p>
                         <p className="text-sm text-muted-foreground line-clamp-2">
                           {hospital.specialties}
                         </p>
@@ -220,9 +284,9 @@ const HospitalFinder = () => {
 
                     {/* Beds */}
                     {hospital.beds && (
-                      <div className="flex items-center gap-2 text-sm">
-                        <Clock className="w-4 h-4" />
-                        {hospital.beds} beds
+                      <div className="flex items-center gap-2 text-sm bg-health-primary/5 p-2 rounded">
+                        <Clock className="w-4 h-4 text-health-primary" />
+                        <span className="font-medium">{hospital.beds} beds available</span>
                       </div>
                     )}
 
@@ -233,7 +297,7 @@ const HospitalFinder = () => {
                           size="sm"
                           variant="outline"
                           onClick={() => callHospital(hospital.phone)}
-                          className="flex-1"
+                          className="flex-1 hover:bg-health-primary hover:text-white hover:border-health-primary transition-all"
                         >
                           <Phone className="w-4 h-4 mr-1" />
                           Call
@@ -245,7 +309,7 @@ const HospitalFinder = () => {
                           size="sm"
                           variant="destructive"
                           onClick={() => callHospital(hospital.emergency)}
-                          className="flex-1"
+                          className="flex-1 animate-pulse"
                         >
                           <Ambulance className="w-4 h-4 mr-1" />
                           Emergency
@@ -256,7 +320,7 @@ const HospitalFinder = () => {
                         size="sm"
                         variant="outline"
                         onClick={() => getDirections(hospital.coordinates, hospital.address)}
-                        className="flex-1"
+                        className="flex-1 hover:bg-health-secondary hover:text-white hover:border-health-secondary transition-all"
                       >
                         <MapPin className="w-4 h-4 mr-1" />
                         Directions
@@ -265,31 +329,77 @@ const HospitalFinder = () => {
                     
                     {/* Emergency Services Badge */}
                     {hospital.emergency_services && (
-                      <Badge variant="destructive" className="w-full justify-center">
-                        Emergency Services Available
+                      <Badge variant="destructive" className="w-full justify-center animate-pulse">
+                        🚨 Emergency Services Available 24/7
                       </Badge>
                     )}
                   </CardContent>
                 </Card>
-              ))}
-            </div>
+              </motion.div>
+            ))}
           </div>
-        )}
+        </motion.div>
+      )}
+    </AnimatePresence>
 
         {/* Empty State */}
         {hospitals.length === 0 && !loading && (
-          <div className="text-center py-12">
-            <Search className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center py-12"
+          >
+            <div className="bg-muted/20 rounded-full w-32 h-32 flex items-center justify-center mx-auto mb-6">
+              <Search className="w-16 h-16 text-muted-foreground" />
+            </div>
             <h3 className="text-xl font-semibold text-muted-foreground mb-2">
               No hospitals found
             </h3>
-            <p className="text-muted-foreground">
-              Try adjusting your search criteria or search for a different location
+            <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+              Try adjusting your search criteria or search for a different location. You can also call 108 for immediate emergency assistance.
             </p>
-          </div>
+            <div className="flex items-center justify-center space-x-4">
+              <Button variant="outline" onClick={() => {
+                setSearchQuery('');
+                setDistrict('');
+                setSpecialty('');
+                setEmergencyOnly(false);
+              }}>
+                Clear Search
+              </Button>
+              <Button variant="emergency" onClick={() => window.open('tel:108', '_self')}>
+                <Phone className="w-4 h-4 mr-2" />
+                Call 108
+              </Button>
+            </div>
+          </motion.div>
         )}
+
+        {/* Quick Access Footer */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="mt-12 text-center"
+        >
+          <Card className="max-w-md mx-auto border-health-primary/20 bg-gradient-to-r from-health-primary/5 to-health-secondary/5">
+            <CardContent className="p-6">
+              <h4 className="font-semibold text-health-primary mb-2">Need Help?</h4>
+              <p className="text-sm text-muted-foreground mb-4">
+                Can't find what you're looking for? Get personalized assistance from our AI health assistant.
+              </p>
+              <Link to="/">
+                <Button variant="health" className="w-full">
+                  <Home className="w-4 h-4 mr-2" />
+                  Ask AI Health Assistant
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
+        </motion.div>
       </div>
     </section>
+    </div>
   );
 };
 

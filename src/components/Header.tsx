@@ -1,48 +1,76 @@
 import { Button } from "@/components/ui/button";
-import { Globe, Menu, Phone, User } from "lucide-react";
+import { Globe, Menu, Phone, User, Home, ArrowLeft } from "lucide-react";
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { useSafeLanguage } from "@/contexts/SafeLanguageContext";
+import { motion } from "framer-motion";
 
 const Header = () => {
-  const [language, setLanguage] = useState("English");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { language, setLanguage, t } = useSafeLanguage();
+  const location = useLocation();
 
-  const languages = ["English", "हिंदी", "ଓଡ଼ିଆ"];
+  const languages = [
+    { code: 'en' as const, name: 'English', flag: '🇬🇧' },
+    { code: 'hi' as const, name: 'हिंदी', flag: '🇮🇳' },
+    { code: 'or' as const, name: 'ଓଡ଼ିଆ', flag: '🏴‍☠️' }
+  ];
+
+  const isHomePage = location.pathname === '/';
 
   return (
-    <header className="bg-card/80 backdrop-blur-sm border-b border-border sticky top-0 z-50">
+    <header className="bg-card/80 backdrop-blur-sm border-b border-border sticky top-0 z-50 shadow-sm">
       <div className="container mx-auto px-4 py-3">
         <div className="flex items-center justify-between">
-          {/* Logo & Title */}
+          {/* Back Button & Logo */}
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gradient-to-r from-health-primary to-health-secondary rounded-full flex items-center justify-center">
-              <div className="w-6 h-6 bg-white rounded-sm flex items-center justify-center">
-                <span className="text-xs font-bold text-health-primary">+</span>
+            {!isHomePage && (
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <Link to="/">
+                  <Button variant="ghost" size="sm" className="flex items-center space-x-1 hover:bg-health-primary/10">
+                    <ArrowLeft className="w-4 h-4" />
+                    <span className="hidden sm:inline">Back to Home</span>
+                  </Button>
+                </Link>
+              </motion.div>
+            )}
+            
+            <Link to="/" className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-gradient-to-r from-health-primary to-health-secondary rounded-full flex items-center justify-center shadow-lg">
+                <div className="w-6 h-6 bg-white rounded-sm flex items-center justify-center">
+                  <span className="text-xs font-bold text-health-primary">+</span>
+                </div>
               </div>
-            </div>
-            <div>
-              <h1 className="text-xl font-bold text-foreground">HealthBot Odisha</h1>
-              <p className="text-xs text-muted-foreground">Government of Odisha</p>
-            </div>
+              <div>
+                <h1 className="text-xl font-bold text-foreground">HealthBot Odisha</h1>
+                <p className="text-xs text-muted-foreground">Government of Odisha</p>
+              </div>
+            </Link>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
-            <a href="#home" className="text-sm font-medium hover:text-health-primary transition-colors">
-              Home
-            </a>
-            <a href="#chatbot" className="text-sm font-medium hover:text-health-primary transition-colors">
+            <Link to="/" className="text-sm font-medium hover:text-health-primary transition-colors flex items-center space-x-1">
+              <Home className="w-4 h-4" />
+              <span>Home</span>
+            </Link>
+            <a href="#ai-chatbot" className="text-sm font-medium hover:text-health-primary transition-colors">
               AI Chatbot
             </a>
-            <a href="/hospitals" className="text-sm font-medium hover:text-health-primary transition-colors">
+            <Link to="/hospitals" className="text-sm font-medium hover:text-health-primary transition-colors">
               Find Hospitals
-            </a>
-            <a href="#diseases" className="text-sm font-medium hover:text-health-primary transition-colors">
+            </Link>
+            <a href="#disease-info" className="text-sm font-medium hover:text-health-primary transition-colors">
               Disease Info
             </a>
-            <a href="#vaccination" className="text-sm font-medium hover:text-health-primary transition-colors">
+            <a href="#vaccination-schedule" className="text-sm font-medium hover:text-health-primary transition-colors">
               Vaccination
             </a>
-            <a href="#emergency" className="text-sm font-medium hover:text-health-primary transition-colors">
+            <a href="#emergency-services" className="text-sm font-medium hover:text-health-primary transition-colors">
               Emergency
             </a>
           </nav>
@@ -55,33 +83,40 @@ const Header = () => {
                 variant="outline" 
                 size="sm"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="flex items-center space-x-1"
+                className="flex items-center space-x-1 hover:border-health-primary hover:bg-health-primary/5"
               >
                 <Globe className="w-4 h-4" />
-                <span className="hidden sm:inline">{language}</span>
+                <span className="hidden sm:inline">
+                  {languages.find(l => l.code === language)?.flag} {languages.find(l => l.code === language)?.name}
+                </span>
               </Button>
               {isMenuOpen && (
-                <div className="absolute right-0 mt-2 w-32 bg-card border border-border rounded-md shadow-lg z-10">
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="absolute right-0 mt-2 w-40 bg-card border border-border rounded-md shadow-lg z-10"
+                >
                   {languages.map((lang) => (
                     <button
-                      key={lang}
+                      key={lang.code}
                       onClick={() => {
-                        setLanguage(lang);
+                        setLanguage(lang.code);
                         setIsMenuOpen(false);
                       }}
-                      className="w-full text-left px-3 py-2 text-sm hover:bg-accent hover:text-accent-foreground"
+                      className="w-full text-left px-3 py-2 text-sm hover:bg-health-primary/10 hover:text-health-primary transition-colors flex items-center space-x-2"
                     >
-                      {lang}
+                      <span>{lang.flag}</span>
+                      <span>{lang.name}</span>
                     </button>
                   ))}
-                </div>
+                </motion.div>
               )}
             </div>
 
             {/* Emergency Button */}
-            <Button variant="emergency" size="sm" className="flex items-center space-x-1">
+            <Button variant="emergency" size="sm" className="flex items-center space-x-1 animate-pulse">
               <Phone className="w-4 h-4" />
-              <span className="hidden sm:inline">Emergency</span>
+              <span className="hidden sm:inline">108</span>
             </Button>
 
             {/* Mobile Menu Toggle */}

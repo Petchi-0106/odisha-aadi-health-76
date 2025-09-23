@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
+import { QuickActions } from "@/components/QuickActions";
 import PersonalizedAIHealthChat from "@/components/PersonalizedAIHealthChat";
 import DiseaseInfo from "@/components/DiseaseInfo";
 import VaccinationSchedule from "@/components/VaccinationSchedule";
@@ -17,6 +18,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Header />
       <Hero />
+      <QuickActions />
       <Features />
       <PersonalizedAIHealthChat />
       <AppointmentScheduler />
