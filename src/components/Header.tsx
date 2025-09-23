@@ -69,7 +69,7 @@ const Header = () => {
                  onClick={() => document.getElementById('hospital-finder')?.scrollIntoView({ behavior: 'smooth' })}
                  className="text-sm font-medium hover:text-health-primary transition-colors"
                >
-                 {t('hospital.finder')}
+                 {t('nav.find_hospitals')}
                </button>
               <button 
                 onClick={() => document.getElementById('disease-info')?.scrollIntoView({ behavior: 'smooth' })}

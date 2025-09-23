@@ -175,7 +175,7 @@ const AppointmentScheduler = () => {
             {t('schedule.title')}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Book, manage, and track your medical appointments. Get reminders and connect with healthcare providers across Odisha.
+            {t('schedule.subtitle')}
           </p>
         </motion.div>
 
@@ -205,7 +205,7 @@ const AppointmentScheduler = () => {
                 <p className="text-2xl font-bold text-health-secondary">
                   {appointments.filter(a => a.status === 'confirmed').length}
                 </p>
-                <p className="text-sm text-muted-foreground">Confirmed</p>
+                <p className="text-sm text-muted-foreground">{t('schedule.confirmed')}</p>
               </CardContent>
             </Card>
             
@@ -217,7 +217,7 @@ const AppointmentScheduler = () => {
                 <p className="text-2xl font-bold text-health-accent">
                   {appointments.filter(a => a.mode === 'telemedicine').length}
                 </p>
-                <p className="text-sm text-muted-foreground">Telemedicine</p>
+                <p className="text-sm text-muted-foreground">{t('schedule.telemedicine')}</p>
               </CardContent>
             </Card>
             
@@ -229,7 +229,7 @@ const AppointmentScheduler = () => {
                 <p className="text-2xl font-bold text-health-warning">
                   {appointments.filter(a => a.reminder).length}
                 </p>
-                <p className="text-sm text-muted-foreground">With Reminders</p>
+                <p className="text-sm text-muted-foreground">{t('schedule.with_reminders')}</p>
               </CardContent>
             </Card>
           </motion.div>
@@ -245,7 +245,7 @@ const AppointmentScheduler = () => {
               <Card className="hover:shadow-lg transition-all duration-300">
                 <CardHeader>
                   <CardTitle className="flex items-center justify-between">
-                    <span>Calendar</span>
+                    <span>{t('schedule.calendar')}</span>
                     <Dialog open={isBooking} onOpenChange={setIsBooking}>
                       <DialogTrigger asChild>
                         <Button variant="health" size="sm">
@@ -255,9 +255,9 @@ const AppointmentScheduler = () => {
                       </DialogTrigger>
                       <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto">
                         <DialogHeader>
-                          <DialogTitle>Book New Appointment</DialogTitle>
+                          <DialogTitle>{t('schedule.book_new_title')}</DialogTitle>
                           <DialogDescription>
-                            Schedule your medical appointment with healthcare providers
+                            {t('schedule.book_description')}
                           </DialogDescription>
                         </DialogHeader>
                         
