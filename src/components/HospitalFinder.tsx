@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Search, MapPin, Phone, Ambulance, Clock, Star, ArrowLeft, Home, Filter, SortAsc } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import Header from "./Header";
 
@@ -36,6 +36,9 @@ const HospitalFinder = () => {
   const [hospitals, setHospitals] = useState<Hospital[]>([]);
   const [loading, setLoading] = useState(false);
   const [emergencyOnly, setEmergencyOnly] = useState(false);
+
+  const location = useLocation();
+  const isStandalone = location.pathname === '/hospitals';
 
   const searchHospitals = async () => {
     if (!searchQuery && !district && !specialty) {
@@ -93,7 +96,7 @@ const HospitalFinder = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      {isStandalone && <Header />}
       <section id="hospital-finder" className="py-16 bg-gradient-to-br from-health-primary/5 via-health-secondary/5 to-health-accent/5">
         <div className="container mx-auto px-4">
           {/* Page Header with Navigation */}
