@@ -38,20 +38,6 @@ const SafeModernAIHealthChat = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [autoSpeak, setAutoSpeak] = useState(false);
 
-  // Show loading state until context is initialized
-  if (!isInitialized) {
-    return (
-      <section className="py-20 bg-gradient-to-br from-health-primary/5 via-health-secondary/5 to-health-accent/5">
-        <div className="container mx-auto px-4 flex items-center justify-center min-h-[400px]">
-          <div className="text-center">
-            <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-health-primary" />
-            <p className="text-muted-foreground">Loading AI Health Assistant...</p>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
   const quickQuestions = {
     en: [
       "What are COVID-19 symptoms?",
@@ -81,26 +67,42 @@ const SafeModernAIHealthChat = () => {
 
   // Auto-scroll to bottom
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+    if (isInitialized) {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages, isInitialized]);
 
   // Handle voice transcript
   useEffect(() => {
-    if (transcript && !isListening) {
+    if (isInitialized && transcript && !isListening) {
       setMessage(transcript);
       clearTranscript();
     }
-  }, [transcript, isListening, clearTranscript]);
+  }, [transcript, isListening, clearTranscript, isInitialized]);
 
   // Auto-speak responses if enabled
   useEffect(() => {
-    if (autoSpeak && messages.length > 0) {
+    if (isInitialized && autoSpeak && messages.length > 0) {
       const lastMessage = messages[messages.length - 1];
       if (lastMessage.type === 'bot' && !isSpeaking) {
         speak(lastMessage.content);
       }
     }
-  }, [messages, autoSpeak, speak, isSpeaking]);
+  }, [messages, autoSpeak, speak, isSpeaking, isInitialized]);
+
+  // Show loading state until context is initialized
+  if (!isInitialized) {
+    return (
+      <section className="py-20 bg-gradient-to-br from-health-primary/5 via-health-secondary/5 to-health-accent/5">
+        <div className="container mx-auto px-4 flex items-center justify-center min-h-[400px]">
+          <div className="text-center">
+            <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-health-primary" />
+            <p className="text-muted-foreground">Loading AI Health Assistant...</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   const handleSend = async () => {
     if (message.trim()) {
