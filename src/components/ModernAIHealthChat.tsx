@@ -8,14 +8,14 @@ import { useState, useEffect, useRef } from "react";
 import { useAIChat } from "@/hooks/useAIChat";
 import { useVoiceRecognition } from "@/hooks/useVoiceRecognition";
 import { useTextToSpeech } from "@/hooks/useTextToSpeech";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useSafeLanguage } from "@/contexts/SafeLanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
 import chatbotIcon from "@/assets/chatbot-icon.png";
 
 const ModernAIHealthChat = () => {
   const [message, setMessage] = useState("");
   const [userLocation, setUserLocation] = useState("");
-  const { language, setLanguage, t } = useLanguage();
+  const { language, setLanguage, t } = useSafeLanguage();
   const { messages, sendMessage, clearChat, isLoading } = useAIChat();
   const { 
     isListening, 

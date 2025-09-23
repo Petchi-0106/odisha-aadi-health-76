@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useLanguage } from '@/contexts/LanguageContext';
+import { useSafeLanguage } from '@/contexts/SafeLanguageContext';
 import { useToast } from '@/hooks/use-toast';
 
 interface VoiceRecognitionHook {
@@ -18,7 +18,7 @@ export const useVoiceRecognition = (): VoiceRecognitionHook => {
   const [transcript, setTranscript] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [confidence, setConfidence] = useState(0);
-  const { language } = useLanguage();
+  const { language } = useSafeLanguage();
   const { toast } = useToast();
   const recognitionRef = useRef<any>(null);
 

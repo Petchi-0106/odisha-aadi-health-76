@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
-import { useLanguage } from '@/contexts/LanguageContext';
+import { useSafeLanguage } from '@/contexts/SafeLanguageContext';
 import { useToast } from '@/hooks/use-toast';
 
 interface TextToSpeechHook {
@@ -16,7 +16,7 @@ export const useTextToSpeech = (): TextToSpeechHook => {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [selectedVoice, setSelectedVoice] = useState<SpeechSynthesisVoice | null>(null);
-  const { language } = useLanguage();
+  const { language } = useSafeLanguage();
   const { toast } = useToast();
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
