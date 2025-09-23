@@ -56,13 +56,13 @@ const Header = () => {
             <nav className="hidden md:flex items-center space-x-6">
               <Link to="/" className="text-sm font-medium hover:text-health-primary transition-colors flex items-center space-x-1">
                 <Home className="w-4 h-4" />
-                <span>Home</span>
+                <span>{t('nav.home')}</span>
               </Link>
               <button 
                 onClick={() => document.getElementById('ai-chatbot')?.scrollIntoView({ behavior: 'smooth' })}
                 className="text-sm font-medium hover:text-health-primary transition-colors"
               >
-                AI Chatbot
+                {t('nav.chat')}
               </button>
               <button 
                 onClick={() => document.getElementById('hospital-finder')?.scrollIntoView({ behavior: 'smooth' })}
@@ -74,19 +74,19 @@ const Header = () => {
                 onClick={() => document.getElementById('disease-info')?.scrollIntoView({ behavior: 'smooth' })}
                 className="text-sm font-medium hover:text-health-primary transition-colors"
               >
-                Disease Info
+                {t('disease.info')}
               </button>
               <button 
                 onClick={() => document.getElementById('vaccination-schedule')?.scrollIntoView({ behavior: 'smooth' })}
                 className="text-sm font-medium hover:text-health-primary transition-colors"
               >
-                Vaccination
+                {t('nav.vaccination')}
               </button>
               <button 
                 onClick={() => document.getElementById('emergency-services')?.scrollIntoView({ behavior: 'smooth' })}
                 className="text-sm font-medium hover:text-health-primary transition-colors"
               >
-                Emergency
+                {t('nav.emergency')}
               </button>
             </nav>
 

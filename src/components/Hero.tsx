@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { MessageCircle, Shield, Users, Zap } from "lucide-react";
 import heroImage from "@/assets/health-hero.jpg";
+import { useSafeLanguage } from "@/contexts/SafeLanguageContext";
 
 const Hero = () => {
+  const { t } = useSafeLanguage();
   return (
     <section id="home" className="relative min-h-screen flex items-center bg-gradient-to-br from-background via-background to-health-primary/5">
       <div className="container mx-auto px-4 py-20">
@@ -15,15 +17,10 @@ const Hero = () => {
                 AI-Powered Health Platform
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-                Your Personal{" "}
-                <span className="bg-gradient-to-r from-health-primary to-health-secondary bg-clip-text text-transparent">
-                  MedAdvisor
-                </span>
+                {t('hero.title')}
               </h1>
               <p className="text-lg text-muted-foreground max-w-lg">
-                Get instant, accurate health information in your local language. 
-                Access disease awareness, vaccination schedules, and emergency services 
-                through WhatsApp and SMS.
+                {t('hero.subtitle')}
               </p>
             </div>
 

@@ -50,7 +50,8 @@ const HospitalFinder = () => {
           district: district || searchQuery,
           specialty: specialty,
           location: searchQuery,
-          emergency_only: emergencyOnly
+          emergency_only: emergencyOnly,
+          state: ''
         }
       });
 
