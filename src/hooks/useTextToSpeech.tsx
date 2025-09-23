@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
 
@@ -47,12 +47,12 @@ export const useTextToSpeech = (): TextToSpeechHook => {
   }, [language, selectedVoice, isSupported]);
 
   // Initialize voices when component mounts or voices change
-  useState(() => {
+  useEffect(() => {
     if (isSupported) {
       loadVoices();
       speechSynthesis.onvoiceschanged = loadVoices;
     }
-  });
+  }, [isSupported, loadVoices]);
 
   const speak = useCallback((text: string) => {
     if (!isSupported) {
