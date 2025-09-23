@@ -2,8 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Bot, Send, User, MessageCircle, Languages, Phone, Loader2, RotateCcw, Mic, MicOff, Volume2, VolumeX, Settings, History, AlertTriangle } from "lucide-react";
+import { Bot, Send, User, MessageCircle, Languages, Phone, Loader2, RotateCcw, Mic, MicOff, Volume2, VolumeX, Settings, History, AlertTriangle, Globe, Sparkles } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { useAIChat } from "@/hooks/useAIChat";
 import { useUserPreferences } from "@/hooks/useUserPreferences";
@@ -13,6 +12,7 @@ import { useSafeLanguage } from "@/contexts/SafeLanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { UserProfileModal } from "./UserProfileModal";
 import { ChatHistoryPanel } from "./ChatHistoryPanel";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import chatbotIcon from "@/assets/chatbot-icon.png";
 import { useToast } from "@/hooks/use-toast";
 
@@ -65,26 +65,12 @@ const PersonalizedAIHealthChat = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [showSidebar, setShowSidebar] = useState(false);
 
-  const quickQuestions = {
-    en: [
-      "What are my vaccination requirements?",
-      "Find hospitals near me",
-      "Check disease outbreaks in my area",
-      "My medical history summary"
-    ],
-    hi: [
-      "मेरी टीकाकरण आवश्यकताएं क्या हैं?",
-      "मेरे पास अस्पताल खोजें",
-      "मेरे क्षेत्र में बीमारी का प्रकोप जांचें",
-      "मेरा चिकित्सा इतिहास सारांश"
-    ],
-    or: [
-      "ମୋର ଟିକାକରଣ ଆବଶ୍ୟକତା କ'ଣ?",
-      "ମୋ ପାଖରେ ଡାକ୍ତରଖାନା ଖୋଜ",
-      "ମୋ ଅଞ୍ଚଳରେ ରୋଗ ବିସ୍ତାର ଯାଞ୍ଚ କର",
-      "ମୋର ଚିକିତ୍ସା ଇତିହାସ ସାରାଂଶ"
-    ]
-  };
+  const quickQuestions = [
+    t('quick.vaccination_requirements'),
+    t('quick.find_hospitals'),
+    t('quick.disease_outbreaks'),
+    t('quick.medical_summary')
+  ];
 
   const languages = [
     { code: 'en' as const, name: 'English', native: 'English', flag: '🇬🇧' },
@@ -221,12 +207,30 @@ const PersonalizedAIHealthChat = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-health-primary to-health-secondary bg-clip-text text-transparent">
-            Personalized AI Health Assistant
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {getPersonalizedGreeting()} Get health guidance tailored to your medical history, location, and preferences.
+          <div className="flex items-center justify-center space-x-2 mb-4">
+            <Sparkles className="w-8 h-8 text-health-primary animate-pulse" />
+            <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-health-primary to-health-secondary bg-clip-text text-transparent">
+              {t('chat.title')}
+            </h2>
+            <Sparkles className="w-8 h-8 text-health-secondary animate-pulse" />
+          </div>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-4">
+            {getPersonalizedGreeting()} {t('chat.greeting')}
           </p>
+          <div className="flex items-center justify-center space-x-4">
+            <Badge variant="outline" className="flex items-center space-x-1">
+              <Globe className="w-3 h-3" />
+              <span>{languages.length} Languages</span>
+            </Badge>
+            <Badge variant="outline" className="flex items-center space-x-1">
+              <Bot className="w-3 h-3" />
+              <span>AI Powered</span>
+            </Badge>
+            <Badge variant="outline" className="flex items-center space-x-1">
+              <User className="w-3 h-3" />
+              <span>Personalized</span>
+            </Badge>
+          </div>
         </motion.div>
 
         <div className="max-w-7xl mx-auto grid lg:grid-cols-4 gap-8">
@@ -261,7 +265,7 @@ const PersonalizedAIHealthChat = () => {
                       {getLanguageDetails(language).flag} {getLanguageDetails(language).native}
                     </Badge>
                     <UserProfileModal>
-                      <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">
+                      <Button variant="ghost" size="sm" className="text-white hover:bg-white/20" title={t('button.profile')}>
                         <Settings className="w-4 h-4" />
                       </Button>
                     </UserProfileModal>
@@ -270,10 +274,17 @@ const PersonalizedAIHealthChat = () => {
                       size="sm" 
                       onClick={() => setShowSidebar(!showSidebar)}
                       className="text-white hover:bg-white/20 lg:hidden"
+                      title={t('history.chat_history')}
                     >
                       <History className="w-4 h-4" />
                     </Button>
-                    <Button variant="ghost" size="sm" onClick={clearChat} className="text-white hover:bg-white/20">
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      onClick={clearChat} 
+                      className="text-white hover:bg-white/20"
+                      title={t('button.clear')}
+                    >
                       <RotateCcw className="w-4 h-4" />
                     </Button>
                   </div>
@@ -285,20 +296,24 @@ const PersonalizedAIHealthChat = () => {
                   {/* User Health Summary */}
                   {(userProfile.medicalConditions.length > 0 || userProfile.allergies.length > 0) && (
                     <div className="p-4 bg-health-primary/5 border-b">
-                      <div className="flex items-start space-x-2">
-                        <AlertTriangle className="w-4 h-4 text-health-warning mt-1 flex-shrink-0" />
-                        <div className="flex-1">
-                          <p className="text-sm font-medium text-health-primary mb-1">Health Profile Active</p>
-                          <div className="flex flex-wrap gap-1">
-                            {userProfile.medicalConditions.map((condition, i) => (
-                              <Badge key={i} variant="secondary" className="text-xs">{condition}</Badge>
-                            ))}
-                            {userProfile.allergies.map((allergy, i) => (
-                              <Badge key={i} variant="destructive" className="text-xs">{allergy}</Badge>
-                            ))}
+                        <div className="flex items-start space-x-2">
+                          <AlertTriangle className="w-4 h-4 text-health-warning mt-1 flex-shrink-0" />
+                          <div className="flex-1">
+                            <p className="text-sm font-medium text-health-primary mb-1">
+                              {language === 'en' && 'Health Profile Active'}
+                              {language === 'hi' && 'स्वास्थ्य प्रोफ़ाइल सक्रिय'}
+                              {language === 'or' && 'ସ୍ୱାସ୍ଥ୍ୟ ପ୍ରୋଫାଇଲ୍ ସକ୍ରିୟ'}
+                            </p>
+                            <div className="flex flex-wrap gap-1">
+                              {userProfile.medicalConditions.map((condition, i) => (
+                                <Badge key={i} variant="secondary" className="text-xs">{condition}</Badge>
+                              ))}
+                              {userProfile.allergies.map((allergy, i) => (
+                                <Badge key={i} variant="destructive" className="text-xs">{allergy}</Badge>
+                              ))}
+                            </div>
                           </div>
                         </div>
-                      </div>
                     </div>
                   )}
 
@@ -369,7 +384,7 @@ const PersonalizedAIHealthChat = () => {
                             >
                               <Loader2 className="w-5 h-5 text-health-primary" />
                             </motion.div>
-                            <p className="text-sm text-muted-foreground">Analyzing based on your health profile...</p>
+                            <p className="text-sm text-muted-foreground">{t('chat.thinking')}</p>
                           </div>
                         </div>
                       </motion.div>
@@ -394,7 +409,7 @@ const PersonalizedAIHealthChat = () => {
                             className="w-3 h-3 bg-health-primary rounded-full"
                           />
                           <span className="text-sm text-health-primary font-medium">
-                            Listening...
+                            {t('voice.listening')}
                           </span>
                           {confidence > 0 && (
                             <span className="text-xs text-muted-foreground">
@@ -415,7 +430,11 @@ const PersonalizedAIHealthChat = () => {
                   <div className="border-t p-6 bg-gradient-to-r from-muted/30 to-muted/10 backdrop-blur-sm">
                     <div className="flex space-x-3">
                       <Input
-                        placeholder={`Ask about your health, ${userProfile.name}...`}
+                        placeholder={
+                          language === 'en' ? `Ask about your health, ${userProfile.name}...` :
+                          language === 'hi' ? `अपने स्वास्थ्य के बारे में पूछें, ${userProfile.name}...` :
+                          `ଆପଣଙ୍କ ସ୍ୱାସ୍ଥ୍ୟ ବିଷୟରେ ପଚାରନ୍ତୁ, ${userProfile.name}...`
+                        }
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         onKeyPress={(e) => e.key === 'Enter' && !isLoading && handleSend()}
@@ -430,7 +449,7 @@ const PersonalizedAIHealthChat = () => {
                           onClick={handleVoiceToggle}
                           disabled={isLoading}
                           className={`${isListening ? 'animate-voice-pulse' : ''}`}
-                          title={isListening ? 'Stop Listening' : 'Voice Input'}
+                          title={isListening ? t('voice.stop') : t('voice.speak')}
                         >
                           {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
                         </Button>
@@ -466,16 +485,19 @@ const PersonalizedAIHealthChat = () => {
             {/* Chat History */}
             <ChatHistoryPanel />
 
+            {/* Language Switcher */}
+            <LanguageSwitcher variant="expanded" />
+
             {/* Quick Questions */}
             <Card className="hover:shadow-lg transition-shadow border-health-primary/20">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2 text-lg">
                   <MessageCircle className="w-5 h-5 text-health-primary" />
-                  <span>Quick Questions</span>
+                  <span>{t('quick.questions')}</span>
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                {quickQuestions[language as keyof typeof quickQuestions].map((question, index) => (
+                {quickQuestions.map((question, index) => (
                   <Button
                     key={index}
                     variant="outline"
@@ -494,22 +516,22 @@ const PersonalizedAIHealthChat = () => {
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2 text-lg text-health-emergency">
                   <Phone className="w-5 h-5" />
-                  <span>Emergency Contacts</span>
+                  <span>{t('emergency.numbers')}</span>
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between items-center">
-                    <span>Medical Emergency:</span>
+                    <span>{t('emergency.medical')}</span>
                     <Button variant="emergency" size="sm" className="font-mono">108</Button>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span>Ambulance:</span>
+                    <span>{t('emergency.ambulance')}</span>
                     <Button variant="emergency" size="sm" className="font-mono">108</Button>
                   </div>
                   {userProfile.emergencyContact && (
                     <div className="pt-2 border-t border-health-emergency/20">
-                      <p className="font-medium text-health-emergency">Personal Emergency Contact:</p>
+                      <p className="font-medium text-health-emergency">{t('emergency.personal')}</p>
                       <p className="text-xs">{userProfile.emergencyContact.name} ({userProfile.emergencyContact.relation})</p>
                       <Button variant="outline" size="sm" className="mt-1 w-full">
                         {userProfile.emergencyContact.phone}

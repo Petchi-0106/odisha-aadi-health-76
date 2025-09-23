@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { User, Settings, Plus, X, Heart, AlertTriangle, Phone, MapPin } from "lucide-react";
 import { useState } from "react";
 import { useUserPreferences } from "@/hooks/useUserPreferences";
+import { useSafeLanguage } from "@/contexts/SafeLanguageContext";
 
 interface UserProfileModalProps {
   children?: React.ReactNode;
@@ -24,6 +25,8 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
     addAllergy,
     removeAllergy
   } = useUserPreferences();
+
+  const { t } = useSafeLanguage();
 
   const [isOpen, setIsOpen] = useState(false);
   const [newCondition, setNewCondition] = useState("");
@@ -49,7 +52,7 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
         {children || (
           <Button variant="outline" size="sm">
             <User className="w-4 h-4 mr-2" />
-            Profile
+            {t('button.profile')}
           </Button>
         )}
       </DialogTrigger>
@@ -57,7 +60,7 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
         <DialogHeader>
           <DialogTitle className="flex items-center space-x-2">
             <Settings className="w-5 h-5 text-health-primary" />
-            <span>Personal Health Profile</span>
+            <span>{t('profile.title')}</span>
           </DialogTitle>
         </DialogHeader>
 
@@ -67,13 +70,13 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
             <CardHeader>
               <CardTitle className="text-lg flex items-center space-x-2">
                 <User className="w-4 h-4" />
-                <span>Basic Information</span>
+                <span>{t('profile.basic_info')}</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="name">Name</Label>
+                  <Label htmlFor="name">{t('form.name')}</Label>
                   <Input
                     id="name"
                     value={userProfile.name}
@@ -82,7 +85,7 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="age">Age</Label>
+                  <Label htmlFor="age">{t('form.age')}</Label>
                   <Input
                     id="age"
                     type="number"
@@ -95,7 +98,7 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="gender">Gender</Label>
+                  <Label htmlFor="gender">{t('form.gender')}</Label>
                   <Select value={userProfile.gender || ""} onValueChange={(value: 'male' | 'female' | 'other') => updateProfile({ gender: value })}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select gender" />
@@ -108,15 +111,15 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
                   </Select>
                 </div>
                 <div>
-                  <Label htmlFor="language">Preferred Language</Label>
+                  <Label htmlFor="language">{t('language.select')}</Label>
                   <Select value={userProfile.preferredLanguage} onValueChange={(value: 'en' | 'hi' | 'or') => updateProfile({ preferredLanguage: value })}>
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="en">🇬🇧 English</SelectItem>
-                      <SelectItem value="hi">🇮🇳 हिंदी</SelectItem>
-                      <SelectItem value="or">🏴‍☠️ ଓଡ଼ିଆ</SelectItem>
+                      <SelectItem value="en">🇬🇧 {t('language.english')}</SelectItem>
+                      <SelectItem value="hi">🇮🇳 {t('language.hindi')}</SelectItem>
+                      <SelectItem value="or">🏴‍☠️ {t('language.odia')}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -125,7 +128,7 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
               <div>
                 <Label htmlFor="location" className="flex items-center space-x-1">
                   <MapPin className="w-3 h-3" />
-                  <span>Location</span>
+                  <span>{t('form.location')}</span>
                 </Label>
                 <Input
                   id="location"
@@ -142,7 +145,7 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
             <CardHeader>
               <CardTitle className="text-lg flex items-center space-x-2">
                 <Heart className="w-4 h-4 text-health-emergency" />
-                <span>Medical Conditions</span>
+                <span>{t('profile.medical_conditions')}</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -180,7 +183,7 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
             <CardHeader>
               <CardTitle className="text-lg flex items-center space-x-2">
                 <AlertTriangle className="w-4 h-4 text-health-warning" />
-                <span>Allergies</span>
+                <span>{t('profile.allergies')}</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -218,13 +221,13 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
             <CardHeader>
               <CardTitle className="text-lg flex items-center space-x-2">
                 <Phone className="w-4 h-4 text-health-emergency" />
-                <span>Emergency Contact</span>
+                <span>{t('profile.emergency_contact')}</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="emergency-name">Contact Name</Label>
+                  <Label htmlFor="emergency-name">{t('form.name')}</Label>
                   <Input
                     id="emergency-name"
                     value={userProfile.emergencyContact?.name || ""}
@@ -240,7 +243,7 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="emergency-phone">Phone Number</Label>
+                  <Label htmlFor="emergency-phone">{t('form.phone')}</Label>
                   <Input
                     id="emergency-phone"
                     value={userProfile.emergencyContact?.phone || ""}
@@ -257,7 +260,7 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
                 </div>
               </div>
               <div>
-                <Label htmlFor="emergency-relation">Relationship</Label>
+                <Label htmlFor="emergency-relation">{t('form.relation')}</Label>
                 <Input
                   id="emergency-relation"
                   value={userProfile.emergencyContact?.relation || ""}
@@ -278,12 +281,12 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
           {/* Preferences */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">Preferences</CardTitle>
+              <CardTitle className="text-lg">{t('profile.preferences')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="space-y-0.5">
-                  <Label className="text-base">Voice Commands</Label>
+                  <Label className="text-base">{t('voice.commands')}</Label>
                   <p className="text-sm text-muted-foreground">Enable voice input and commands</p>
                 </div>
                 <Switch
@@ -298,7 +301,7 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
 
               <div className="flex items-center justify-between">
                 <div className="space-y-0.5">
-                  <Label className="text-base">Auto-Speak Responses</Label>
+                  <Label className="text-base">{t('voice.auto_speak')}</Label>
                   <p className="text-sm text-muted-foreground">Automatically read bot responses aloud</p>
                 </div>
                 <Switch

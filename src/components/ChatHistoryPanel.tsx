@@ -4,6 +4,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { History, MessageCircle, Trash2, Plus } from "lucide-react";
 import { useUserPreferences } from "@/hooks/useUserPreferences";
+import { useSafeLanguage } from "@/contexts/SafeLanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
 
 export const ChatHistoryPanel = () => {
@@ -14,6 +15,7 @@ export const ChatHistoryPanel = () => {
     createNewChatSession,
     deleteChatSession
   } = useUserPreferences();
+  const { t } = useSafeLanguage();
 
   const handleNewChat = () => {
     createNewChatSession();
@@ -42,7 +44,7 @@ export const ChatHistoryPanel = () => {
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center space-x-2 text-lg">
             <History className="w-5 h-5 text-health-primary" />
-            <span>Chat History</span>
+            <span>{t('history.chat_history')}</span>
           </CardTitle>
           <Button onClick={handleNewChat} size="sm" variant="health">
             <Plus className="w-4 h-4" />
@@ -56,9 +58,9 @@ export const ChatHistoryPanel = () => {
               {chatSessions.length === 0 ? (
                 <div className="text-center py-8 text-muted-foreground">
                   <MessageCircle className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                  <p className="text-sm">No chat history yet</p>
+                  <p className="text-sm">{t('history.no_history')}</p>
                   <Button onClick={handleNewChat} variant="outline" size="sm" className="mt-2">
-                    Start New Chat
+                    {t('history.start_new')}
                   </Button>
                 </div>
               ) : (
@@ -82,11 +84,11 @@ export const ChatHistoryPanel = () => {
                           <h4 className="text-sm font-medium truncate">
                             {session.title}
                           </h4>
-                          {currentSessionId === session.id && (
-                            <Badge variant="secondary" className="text-xs">
-                              Active
-                            </Badge>
-                          )}
+                      {currentSessionId === session.id && (
+                        <Badge variant="secondary" className="text-xs">
+                          {t('status.active')}
+                        </Badge>
+                      )}
                         </div>
                         <p className="text-xs text-muted-foreground truncate">
                           {getPreviewText(session.messages)}
