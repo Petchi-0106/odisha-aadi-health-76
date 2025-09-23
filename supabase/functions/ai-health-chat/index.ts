@@ -12,7 +12,7 @@ serve(async (req) => {
   }
 
   try {
-    const { message, language = 'en', userId, location } = await req.json()
+    const { message, language = 'en', userId, location, userContext } = await req.json()
     
     const geminiApiKey = Deno.env.get('GEMINI_API_KEY')
     const govApiKey = Deno.env.get('GOV_DATABASE_API_KEY')
@@ -68,8 +68,19 @@ serve(async (req) => {
       userLocation: location || 'Odisha, India'
     }
 
-    // Create system prompt with health context
-    const systemPrompt = `You are HealthBot Odisha, an AI health assistant for the people of Odisha, India. You provide accurate medical information, disease awareness, vaccination schedules, and health guidance.
+    // Create system prompt with health context and user personalization
+    const personalizedContext = userContext ? `
+USER PROFILE:
+- Name: ${userContext.name}
+- Age: ${userContext.age || 'Not specified'}
+- Gender: ${userContext.gender || 'Not specified'}
+- Location: ${location}
+- Medical Conditions: ${userContext.medicalConditions?.join(', ') || 'None reported'}
+- Allergies: ${userContext.allergies?.join(', ') || 'None reported'}
+- Language Preference: ${language}
+` : '';
+
+    const systemPrompt = `You are HealthBot Odisha, a personalized AI health assistant for the people of Odisha, India. You provide accurate medical information, disease awareness, vaccination schedules, and health guidance tailored to each user's profile.
 
 IMPORTANT GUIDELINES:
 - Always respond in ${language === 'hi' ? 'Hindi' : language === 'or' ? 'Odia' : 'English'}
@@ -78,6 +89,11 @@ IMPORTANT GUIDELINES:
 - Provide practical, actionable health advice
 - Use simple language that rural populations can understand
 - Include local health context when relevant
+- Personalize responses based on user's medical history and profile
+- Be extra careful with users who have existing medical conditions or allergies
+- Provide location-specific recommendations when possible
+
+${personalizedContext}
 
 CURRENT HEALTH CONTEXT:
 Active Disease Outbreaks: ${JSON.stringify(healthContext.currentAlerts)}
@@ -90,6 +106,14 @@ EMERGENCY NUMBERS:
 - Ambulance: 108
 - Women Helpline: 1091
 - Child Helpline: 1098
+
+PERSONALIZATION INSTRUCTIONS:
+- Address the user by name when appropriate
+- Consider their medical conditions and allergies when providing advice
+- Tailor recommendations to their age and gender
+- Provide location-specific guidance for their area
+- Remember their preferences and past interactions
+- If they have serious medical conditions, always emphasize the importance of consulting their healthcare provider
 
 Remember to always prioritize user safety and encourage consulting healthcare professionals for serious conditions.`
 

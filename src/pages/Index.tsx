@@ -1,7 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
-import SafeModernAIHealthChat from "@/components/SafeModernAIHealthChat";
+import PersonalizedAIHealthChat from "@/components/PersonalizedAIHealthChat";
 import DiseaseInfo from "@/components/DiseaseInfo";
 import VaccinationSchedule from "@/components/VaccinationSchedule";
 import VaccinationReminders from "@/components/VaccinationReminders";
@@ -18,7 +18,7 @@ const Index = () => {
       <Header />
       <Hero />
       <Features />
-      <SafeModernAIHealthChat />
+      <PersonalizedAIHealthChat />
       <AppointmentScheduler />
       <HospitalFinder />
       <DiseaseInfo />

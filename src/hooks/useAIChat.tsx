@@ -25,14 +25,12 @@ interface AIResponse {
   };
 }
 
-export const useAIChat = () => {
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      type: "bot",
-      content: "Hello! I'm HealthBot Odisha, your AI Health Assistant. I can help you with disease information, vaccination schedules, and health queries in English, Hindi, or Odia. How can I help you today?",
-      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    }
-  ]);
+export const useAIChat = (
+  userContext?: any,
+  onSessionUpdate?: (sessionId: string, messages: ChatMessage[]) => void,
+  currentSessionId?: string | null
+) => {
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -46,16 +44,30 @@ export const useAIChat = () => {
       language
     };
 
-    setMessages(prev => [...prev, userMessage]);
+    const updatedMessages = [...messages, userMessage];
+    setMessages(updatedMessages);
     setIsLoading(true);
+
+    // Update session with user message
+    if (currentSessionId && onSessionUpdate) {
+      onSessionUpdate(currentSessionId, updatedMessages);
+    }
 
     try {
       const { data, error } = await supabase.functions.invoke('ai-health-chat', {
         body: { 
           message, 
           language, 
-          userId, 
-          location: location || 'Odisha, India' 
+          userId: userId || userContext?.name || 'guest',
+          location: location || userContext?.location || 'Odisha, India',
+          userContext: userContext ? {
+            name: userContext.name,
+            age: userContext.age,
+            gender: userContext.gender,
+            medicalConditions: userContext.medicalConditions,
+            allergies: userContext.allergies,
+            preferences: userContext.preferences
+          } : undefined
         }
       });
 
@@ -72,7 +84,13 @@ export const useAIChat = () => {
         language
       };
 
-      setMessages(prev => [...prev, botMessage]);
+      const finalMessages = [...updatedMessages, botMessage];
+      setMessages(finalMessages);
+
+      // Update session with bot response
+      if (currentSessionId && onSessionUpdate) {
+        onSessionUpdate(currentSessionId, finalMessages);
+      }
 
       // Show emergency numbers if mentioned in response
       if (aiResponse.response.includes('108') || aiResponse.response.includes('emergency')) {
@@ -92,7 +110,13 @@ export const useAIChat = () => {
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
 
-      setMessages(prev => [...prev, errorMessage]);
+      const errorMessages = [...updatedMessages, errorMessage];
+      setMessages(errorMessages);
+
+      // Update session with error message
+      if (currentSessionId && onSessionUpdate) {
+        onSessionUpdate(currentSessionId, errorMessages);
+      }
       
       toast({
         title: "Connection Error",
@@ -105,19 +129,29 @@ export const useAIChat = () => {
   };
 
   const clearChat = () => {
-    setMessages([
-      {
-        type: "bot",
-        content: "Hello! I'm HealthBot Odisha, your AI Health Assistant. I can help you with disease information, vaccination schedules, and health queries in English, Hindi, or Odia. How can I help you today?",
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      }
-    ]);
+    const initialMessage = {
+      type: "bot" as const,
+      content: "Hello! I'm HealthBot Odisha, your personalized AI Health Assistant. I can help you with disease information, vaccination schedules, and health queries. How can I help you today?",
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+    
+    setMessages([initialMessage]);
+    
+    // Update session if needed
+    if (currentSessionId && onSessionUpdate) {
+      onSessionUpdate(currentSessionId, [initialMessage]);
+    }
+  };
+
+  const setMessagesFromSession = (sessionMessages: ChatMessage[]) => {
+    setMessages(sessionMessages);
   };
 
   return {
     messages,
     sendMessage,
     clearChat,
+    setMessagesFromSession,
     isLoading
   };
 };
