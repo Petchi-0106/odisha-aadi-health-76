@@ -220,6 +220,24 @@ const translations: Translation = {
   'reminders.high_priority': { en: 'High Priority', hi: 'उच্চ प্राथমिকता', ta: 'উয়র্ন্ত প্রাতমিকতৈ', od: 'ଉଚ୍ଚ ପ୍ରାଥମିକତା' },
   'reminders.mark_completed': { en: 'Mark Completed', hi: 'पूर্ণ के रूप में चिह्नित करें', ta: 'মুডিন্তু এন্রু অঙ্কিডবুম্', od: 'ସମ୍ପୂର୍ଣ୍ଣ ବୋଲି ଚିହ୍ନିତ କରନ୍ତୁ' },
   'reminders.find_centers': { en: 'Find Centers', hi: 'केंद্र खोजें', ta: 'কেন্দ্রঙ্গলৈ কান্ডররিযবুম্', od: 'କେନ୍ଦ୍ର ଖୋଜନ୍ତୁ' }
+  ,
+
+  // Scheduling (overrides and additions)
+  'schedule.title': { en: 'Health Appointments', hi: 'स्वास्थ्य अपॉइंटमेंट', ta: 'உடல்நல சந்திப்புகள்', od: 'ସ୍ୱାସ୍ଥ୍ୟ ନିଯୁକ୍ତି' },
+  'schedule.subtitle': {
+    en: 'Book, manage, and track your medical appointments. Get reminders and connect with healthcare providers across Odisha.',
+    hi: 'अपनी चिकित्सा नियुक्तियों को बुक, प्रबंधित और ट्रैक करें। अनुस्मारक प्राप्त करें और ओडिशा भर के स्वास्थ्य सेवा प्रदाताओं से जुड़ें।',
+    ta: 'உங்கள் மருத்துவ சந்திப்புகளை பதிவு, மேலாண்மை செய்து கண்காணிக்கவும். நினைவூட்டல்களைப் பெறுங்கள் மற்றும் ஓடிஷா முழுவதும் சுகாதார வழங்குநர்களுடன் இணைக.',
+    od: 'ଆପଣଙ୍କ ଚିକିତ୍ସା ନିଯୁକ୍ତିଗୁଡ଼ିକୁ ବୁକ୍, ପରିଚାଳନା ଏବଂ ଟ୍ରାକ୍ କରନ୍ତୁ। ସ୍ମାରକ ପାଆନ୍ତୁ ଏବଂ ଓଡ଼ିଶାର ସ୍ୱାସ୍ଥ୍ୟ ସେବା ପ୍ରଦାନକାରୀଙ୍କ ସହିତ ସଂଯୁକ୍ତ ହୁଅନ୍ତୁ।'
+  },
+  'schedule.upcoming': { en: 'Upcoming Appointments', hi: 'आगामी अपॉइंटमेंट', ta: 'வரவிருக்கும் சந்திப்புகள்', od: 'ଆଗାମୀ ନିଯୁକ୍ତି' },
+  'schedule.book_new': { en: 'Book New Appointment', hi: 'नई अपॉइंटमेंट बुक करें', ta: 'புதிய சந்திப்பை பதிவு செய்யவும்', od: 'ନୂଆ ନିଯୁକ୍ତି ବୁକ କରନ୍ତୁ' },
+  'schedule.confirmed': { en: 'Confirmed', hi: 'पुष्ट', ta: 'உறுதிப்படுத்தப்பட்டது', od: 'ନିଶ୍ଚିତ' },
+  'schedule.telemedicine': { en: 'Telemedicine', hi: 'टेलीमेडिसिन', ta: 'தொலைமருத்துவம்', od: 'ଟେଲିମେଡିସିନ' },
+  'schedule.with_reminders': { en: 'With Reminders', hi: 'अनुस्मारक के साथ', ta: 'நினைவூட்டல்களுடன்', od: 'ସ୍ମାରକ ସହିତ' },
+  'schedule.calendar': { en: 'Calendar', hi: 'कैलेंडर', ta: 'நாட்காட்டி', od: 'କ୍ୟାଲେଣ୍ଡର' },
+  'schedule.book_new_title': { en: 'Book New Appointment', hi: 'नई अपॉइंटमेंट बुक करें', ta: 'புதிய சந்திப்பை பதிவு செய்யவும்', od: 'ନୂଆ ନିଯୁକ୍ତି ବୁକ କରନ୍ତୁ' },
+  'schedule.book_description': { en: 'Schedule your medical appointment with healthcare providers', hi: 'स्वास्थ्य सेवा प्रदाताओं के साथ अपनी चिकित्सा नियुक्ति निर्धारित करें', ta: 'சுகாதார வழங்குநர்களுடன் உங்கள் மருத்துவ சந்திப்பை திட்டமிடுங்கள்', od: 'ସ୍ୱାସ୍ଥ୍ୟ ସେବା ପ୍ରଦାନକାରୀଙ୍କ ସହିତ ଆପଣଙ୍କ ଚିକିତ୍ସା ନିଯୁକ୍ତି ନିର୍ଧାରଣ କରନ୍ତୁ' }
 };
 
 // Create context with safe defaults
