@@ -28,10 +28,10 @@ const translations: Translation = {
 
   // Hero Section
   'hero.title': {
-    en: 'AI-Powered Health Assistant for Odisha',
-    hi: 'ओडिशा के लिए AI-संचालित स्वास्थ्य सहायक',
-    or: 'ଓଡ଼ିଶା ପାଇଁ AI-ଚାଳିତ ସ୍ୱାସ୍ଥ୍ୟ ସହାୟକ',
-    ta: 'ஒடிசாவுக்கான AI-இயக்கப்படும் சுகாதார உதவியாளர்'
+    en: 'AI-Powered Health Assistant',
+    hi: 'AI-संचालित स्वास्थ्य सहायक',
+    or: 'AI-ଚାଳିତ ସ୍ୱାସ୍ଥ୍ୟ ସହାୟକ',
+    ta: 'AI-இயக்கப்படும் சுகாதார உதவியாளர்'
   },
   'hero.subtitle': {
     en: 'Get instant medical guidance, disease information, and vaccination reminders through our multilingual AI chatbot. Available 24/7 via SMS, WhatsApp, and web.',

@@ -131,7 +131,7 @@ export const useAIChat = (
   const clearChat = () => {
     const initialMessage = {
       type: "bot" as const,
-      content: "Hello! I'm HealthBot Odisha, your personalized AI Health Assistant. I can help you with disease information, vaccination schedules, and health queries. How can I help you today?",
+      content: "Hello! I'm your personalized AI Health Assistant. I can help you with disease information, vaccination schedules, and health queries. How can I help you today?",
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
     

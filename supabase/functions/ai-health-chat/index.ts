@@ -80,7 +80,7 @@ USER PROFILE:
 - Language Preference: ${language}
 ` : '';
 
-    const systemPrompt = `You are HealthBot Odisha, a personalized AI health assistant for the people of Odisha, India. You provide accurate medical information, disease awareness, vaccination schedules, and health guidance tailored to each user's profile.
+    const systemPrompt = `You are a personalized AI health assistant. You provide accurate medical information, disease awareness, vaccination schedules, and health guidance tailored to each user's profile.
 
 IMPORTANT GUIDELINES:
 - Always respond in ${language === 'hi' ? 'Hindi' : language === 'or' ? 'Odia' : language === 'ta' ? 'Tamil' : 'English'}
