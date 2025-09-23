@@ -434,7 +434,8 @@ const PersonalizedAIHealthChat = () => {
                         placeholder={
                           language === 'en' ? `Ask about your health, ${userProfile.name}...` :
                           language === 'hi' ? `अपने स्वास्थ्य के बारे में पूछें, ${userProfile.name}...` :
-                          `உங்கள் உடல்நலம் பற்றி கேளுங்கள், ${userProfile.name}...`
+                          language === 'ta' ? `உங்கள் உடல்நலம் பற்றி கேளுங்கள், ${userProfile.name}...` :
+                          `ଆପଣଙ୍କ ସ୍ୱାସ୍ଥ୍ୟ ବିଷୟରେ ପଚାରନ୍ତୁ, ${userProfile.name}...`
                         }
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}

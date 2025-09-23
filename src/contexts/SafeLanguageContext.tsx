@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 
-export type SupportedLanguage = 'en' | 'hi' | 'ta';
+export type SupportedLanguage = 'en' | 'hi' | 'ta' | 'od';
 
 interface LanguageContextType {
   language: SupportedLanguage;
@@ -14,165 +14,212 @@ interface Translation {
     en: string;
     hi: string;
     ta: string;
+    od: string;
   };
 }
 
 const translations: Translation = {
   // Navigation & Headers
-  'nav.home': { en: 'Home', hi: 'होम', ta: 'வீடு' },
-  'nav.chat': { en: 'AI Chat', hi: 'AI चैट', ta: 'AI அரட்டை' },
-  'nav.diseases': { en: 'Diseases', hi: 'रोग', ta: 'நோய்கள்' },
-  'nav.vaccination': { en: 'Vaccination', hi: 'टीकाकरण', ta: 'தடுப்பூசி' },
-  'nav.emergency': { en: 'Emergency', hi: 'आपातकाल', ta: 'அவசரநிலை' },
+  'nav.home': { en: 'Home', hi: 'होम', ta: 'வீடு', od: 'ଘର' },
+  'nav.chat': { en: 'AI Chat', hi: 'AI चैट', ta: 'AI அரட்டை', od: 'AI ଚାଟ୍' },
+  'nav.diseases': { en: 'Diseases', hi: 'रोग', ta: 'நோய்கள்', od: 'ରୋଗ' },
+  'nav.vaccination': { en: 'Vaccination', hi: 'टीकाकरण', ta: 'தடுப்பூসি', od: 'ଟିକାକରଣ' },
+  'nav.emergency': { en: 'Emergency', hi: 'आपातकाल', ta: 'அவசরநிலை', od: 'ଜରୁରୀକାଳୀନ' },
 
   // Hero Section
   'hero.title': {
     en: 'AI-Powered Health Assistant',
     hi: 'AI-संचालित स्वास्थ्य सहायक',
-    ta: 'AI-இயக்கப்படும் சுகாதார உதவியாளர்'
+    ta: 'AI-இயக্কপ্পডুম् সুকাতার উতবিয়াল্র্',
+    od: 'AI-ଚାଳିତ ସ୍ୱାସ୍ଥ୍ୟ ସହାୟକ'
   },
   'hero.subtitle': {
     en: 'Get instant medical guidance, disease information, and vaccination reminders through our multilingual AI chatbot. Available 24/7 via SMS, WhatsApp, and web.',
     hi: 'हमारे बहुभाषी AI चैटबॉट के माध्यम से तुरंत चिकित्सा मार्गदर्शन, रोग की जानकारी और टीकाकरण अनुस्मारक प्राप्त करें। SMS, WhatsApp और वेब के माध्यम से 24/7 उपलब्ध।',
-    ta: 'எங்கள் பல்மொழி AI சாட்போட் மூலம் உடனடி மருத்துவ வழிகாட்டுதல், நோய் தகவல் மற்றும் தடுப்பூசி நினைவூட்டல்களைப் பெறுங்கள். SMS, WhatsApp மற்றும் வெப் மூலம் 24/7 கிடைக்கும்।'
+    ta: 'எங্গল् পল্মোঝি AI সাট্বোট্ মূলম् উডনডি মরুত্তুব বঝিকাট্টুতল্, নোয় তকবল् মররুম् তডুপ্পূসি নিনৈবূট্টল্গলैপ্ পেরুঙ্গল্। SMS, WhatsApp মররুম् ওয়েব মূলম্ 24/7 কিডैক্কুম্।',
+    od: 'ଆମର ବହୁଭାଷୀ AI ଚ୍ୟାଟବଟ ମାଧ୍ୟମରେ ତତ୍କ୍ଷଣାତ ଚିକିତ୍ସା ମାର୍ଗଦର୍ଶନ, ରୋଗ ସୂଚନା ଏବଂ ଟିକାକରଣ ସ୍ମାରକ ପାଆନ୍ତୁ। SMS, WhatsApp ଏବଂ ୱେବ ମାଧ୍ୟମରେ 24/7 ଉପଲବ୍ଧ।'
   },
 
   // Chat Interface
   'chat.placeholder': {
     en: 'Ask about health, symptoms, or diseases...',
     hi: 'स्वास्थ्य, लक्षण या बीमारियों के बारे में पूछें...',
-    ta: 'உடல்நலம், அறிகுறிகள் அல்லது நோய்கள் பற்றி கேளுங்கள்...'
+    ta: 'উগাল্নল্, অরিকুরিগল্ অল্লতু নোয়গল্ পররি কেল্উঙ্গল্...',
+    od: 'ସ୍ୱାସ୍ଥ୍ୟ, ଲକ୍ଷଣ କିମ୍ବା ରୋଗ ବିଷୟରେ ପଚାରନ୍ତୁ...'
   },
   'chat.title': {
     en: 'Personalized AI Health Assistant',
     hi: 'व्यक्तिगत AI स्वास्थ्य सहायक',
-    ta: 'தனிப்பயனாக்கப்பட்ட AI உடல்நல உதவியாளர்'
+    ta: 'তনিপ্পয়নাক্কপ্পট্ট AI উগাল্নল্ উতবিয়াল্র্',
+    od: 'ବ୍ୟକ୍ତିଗତ AI ସ୍ୱାସ୍ଥ୍ୟ ସହାୟକ'
   },
   'chat.status.online': {
     en: 'Online & Personalized',
     hi: 'ऑनलाइन और व्यक्तिगत',
-    ta: 'ஆன்லைன் & தனிப்பயனாக்கப்பட்டது'
+    ta: 'অনলৈন & তনিপ্পয়নাক্কপ্পট্ট',
+    od: 'ଅନଲାଇନ ଏବଂ ବ୍ୟକ୍ତିଗତ'
   },
   'chat.thinking': {
     en: 'Analyzing based on your health profile...',
     hi: 'आपकी स्वास्थ्य प्रोफ़ाइल के आधार पर विश्लेषण कर रहा है...',
-    ta: 'உங்கள் உடல்நல சுயவிவரத்தின் அடிப்படையில் பகுப்பாய்வு செய்கிறது...'
+    ta: 'উঙ্গল् উগাল্নল্ সুয়বিবরত্তিন্ অডিপ্পডৈয়িল্ পকুপ্পায়বু সেয়গিরতু...',
+    od: 'ଆପଣଙ୍କ ସ୍ୱାସ୍ଥ୍ୟ ପ୍ରୋଫାଇଲ ଆଧାରରେ ବିଶ୍ଲେଷଣ କରୁଛି...'
   },
   'chat.greeting': {
     en: 'Get health guidance tailored to your medical history, location, and preferences.',
     hi: 'अपने चिकित्सा इतिहास, स्थान और प्राथमिकताओं के अनुरूप स्वास्थ्य मार्गदर्शन प्राप्त करें।',
-    ta: 'உங்கள் மருத்துவ வரலாறு, இடம் மற்றும் விருப்பத்திற்கு ஏற்ப உடல்நல வழிகாட்டுதலைப் பெறுங்கள்।'
+    ta: 'উঙ্গল্ মরুত্তুব বরলারু, ইডম্ মররুম্ বিরুপ্পত্তেরবুক্কু এরপ উগাল্নল্ বঝিকাট্টুতলৈপ্ পেরুঙ্গল্।',
+    od: 'ଆପଣଙ୍କ ଚିକିତ୍ସା ଇତିହାସ, ସ୍ଥାନ ଏବଂ ପସନ୍ଦ ଅନୁଯାୟୀ ସ୍ୱାସ୍ଥ୍ୟ ମାର୍ଗଦର୍ଶନ ପାଆନ୍ତୁ।'
   },
 
   // Profile & Personalization
-  'profile.title': { en: 'Personal Health Profile', hi: 'व्यक्तिगत स्वास्थ्य प्रोफ़ाइल', ta: 'தனிப்பட்ட உடல்நல சுயவிவரம்' },
-  'profile.basic_info': { en: 'Basic Information', hi: 'बुनियादी जानकारी', ta: 'அடிப்படை தகவல்' },
-  'profile.medical_conditions': { en: 'Medical Conditions', hi: 'चिकित्सा स्थितियां', ta: 'மருத்துவ நிலைமைகள்' },
-  'profile.allergies': { en: 'Allergies', hi: 'एलर्जी', ta: 'ஒவ்வாமைகள்' },
-  'profile.emergency_contact': { en: 'Emergency Contact', hi: 'आपातकालीन संपर्क', ta: 'அவசர தொடர்பு' },
-  'profile.preferences': { en: 'Preferences', hi: 'प्राथमिकताएं', ta: 'விருப்பத்தேர்வுகள்' },
+  'profile.title': { en: 'Personal Health Profile', hi: 'व्यक्तिगत स्वास्थ्य प्रोफ़ाइल', ta: 'তনিপ্পট্ট উगাল্নল্ সুয়বিবরম্', od: 'ବ୍ୟକ୍ତିଗତ ସ୍ୱାସ୍ଥ୍ୟ ପ୍ରୋଫାଇଲ' },
+  'profile.basic_info': { en: 'Basic Information', hi: 'बुनियादी जानकारी', ta: 'অডিপ্পডৈ তকবল্', od: 'ମୌଳିକ ସୂଚନା' },
+  'profile.medical_conditions': { en: 'Medical Conditions', hi: 'चिकित्सा स्थितियां', ta: 'মরুত্তুব নিলৈমৈগল্', od: 'ଚିକିତ୍ସା ଅବସ୍ଥା' },
+  'profile.allergies': { en: 'Allergies', hi: 'एलर्जी', ta: 'অব্বামৈগল্', od: 'ଆଲର୍ଜି' },
+  'profile.emergency_contact': { en: 'Emergency Contact', hi: 'आपातकालीन संपर্', ta: 'অবসর তোন্দর্ব', od: 'ଜରୁରୀକାଳୀନ ଯୋଗାଯୋଗ' },
+  'profile.preferences': { en: 'Preferences', hi: 'प्राथमिकताएं', ta: 'বিরুপ্পত্তেরবুগল্', od: 'ପସନ୍ଦ' },
 
   // History Panel
-  'history.chat_history': { en: 'Chat History', hi: 'चैट इतिहास', ta: 'அரட்டை வரலாறு' },
-  'history.new_chat': { en: 'New Chat', hi: 'नई चैट', ta: 'புதிய அரட்டை' },
-  'history.no_history': { en: 'No chat history yet', hi: 'अभी तक कोई चैट इतिहास नहीं', ta: 'இன்னும் அரட்டை வரலாறு இல்லை' },
-  'history.start_new': { en: 'Start New Chat', hi: 'नई चैट शुरू करें', ta: 'புதிய அரட்டையைத் தொடங்கு' },
+  'history.chat_history': { en: 'Chat History', hi: 'चैट इतिहास', ta: 'সাট্ বরলারু', od: 'ଚାଟ ଇତିହାସ' },
+  'history.new_chat': { en: 'New Chat', hi: 'नई चैट', ta: 'পুতিয় সাট্', od: 'ନୂଆ ଚାଟ' },
+  'history.no_history': { en: 'No chat history yet', hi: 'अभी तक कोई चैट इतिहास नहीं', ta: 'ইন্নুম্ সাট্ বরলারু ইল্লৈ', od: 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଚାଟ ଇତିହାସ ନାହିଁ' },
+  'history.start_new': { en: 'Start New Chat', hi: 'नई चैट शুरू करें', ta: 'পুতিয় সাট্টৈৎ তোডঙ্গু', od: 'ନୂଆ ଚାଟ ଆରମ୍ভ କରନ୍ତୁ' },
 
   // Quick Questions
-  'quick.questions': { en: 'Quick Questions', hi: 'त्वरित प्रश्न', ta: 'விரைவான கேள்விகள்' },
+  'quick.questions': { en: 'Quick Questions', hi: 'त्वরित प्रश्न', ta: 'বিরৈবান কেল্বিগল্', od: 'ଶୀଘ୍ର ପ୍ରଶ୍ନ' },
   'quick.vaccination_requirements': {
     en: 'What are my vaccination requirements?',
     hi: 'मेरी टीकाकरण आवश्यकताएं क्या हैं?',
-    ta: 'எனக்கு தடுப்பூசி தேவைகள் என்ன?'
+    ta: 'এনক্কু তডুপ্পূসি তেবৈগল্ এন্ন?',
+    od: 'ମୋର ଟିକାକରଣ ଆବଶ୍ୟକତା କଣ?'
   },
   'quick.find_hospitals': {
     en: 'Find hospitals near me',
-    hi: 'मेरे पास अस्पताल खोजें',
-    ta: 'என் அருகில் உள்ள மருத்துவமனைகளைக் கண்டறியவும்'
+    hi: 'मेरे पास अस্पताल खोजें',
+    ta: 'এন্ অরুগিল্ উল্ল মরুত্তুবমনৈগলৈক্ কান্ডররিযবুম্',
+    od: 'ମୋ ନିକଟରେ ଡାକ୍ତରଖାନା ଖୋଜନ୍ତୁ'
   },
   'quick.disease_outbreaks': {
     en: 'Check disease outbreaks in my area',
-    hi: 'मेरे क्षेत्र में बीमारी का प्रकोप जांचें',
-    ta: 'என் பகுதியில் நோய் வெடிப்புகளைச் சரிபார்க்கவும்'
+    hi: 'मेरे क্षেত্र में बीमारी का प্রকোप जांचें',
+    ta: 'এন্ পকুতিয়িল্ নোয় বেডিপ্পুগলৈস্ সরিপার্ক্কবুম্',
+    od: 'ମୋ ଅଞ୍ଚଳରେ ରୋଗ ବିସ୍ତାର ଯାଞ୍চ କରନ୍ତୁ'
   },
   'quick.medical_summary': {
     en: 'My medical history summary',
-    hi: 'मेरा चिकित्सा इतिहास सारांश',
-    ta: 'எனது மருத்துவ வரலாறு சுருக்கம்'
+    hi: 'मेरा चিकित্सा इतिহास सারांश',
+    ta: 'এনতু মরুত্তুব বরলারু সুরুক্কম্',
+    od: 'ମୋର ଚିକିତ୍ସା ଇତିହାସ ସାରାଂଶ'
   },
 
   // Language Settings
-  'language.title': { en: 'Language & Voice', hi: 'भाषा और आवाज़', ta: 'மொழி மற்றும் குரல்' },
-  'language.select': { en: 'Language', hi: 'भाषा', ta: 'மொழி' },
-  'language.english': { en: 'English', hi: 'अंग्रेज़ी', ta: 'ஆங்கிலம்' },
-  'language.hindi': { en: 'Hindi', hi: 'हिंदी', ta: 'இந்தி' },
-  'language.tamil': { en: 'Tamil', hi: 'तमिल', ta: 'தமிழ்' },
+  'language.title': { en: 'Language & Voice', hi: 'भाषा और आवाज़', ta: 'মোঝি মররুম্ কুরল্', od: 'ଭାଷା ଏବଂ ସ୍ୱର' },
+  'language.select': { en: 'Language', hi: 'भाषा', ta: 'মোঝি', od: 'ଭାଷା' },
+  'language.english': { en: 'English', hi: 'अंग्रेज़ी', ta: 'আঙ্গিলম্', od: 'ଇଂରାଜୀ' },
+  'language.hindi': { en: 'Hindi', hi: 'हिंदी', ta: 'ইন্তি', od: 'ହିନ୍ଦୀ' },
+  'language.tamil': { en: 'Tamil', hi: 'तमिल', ta: 'তমিঝ্', od: 'ତାମିଲ' },
 
   // Voice Commands
-  'voice.listening': { en: 'Listening...', hi: 'सुन रहा है...', ta: 'கேட்கிறது...' },
-  'voice.speak': { en: 'Tap to speak', hi: 'बोलने के लिए टैप करें', ta: 'பேசுவதற்கு தட்டவும்' },
-  'voice.stop': { en: 'Stop listening', hi: 'सुनना बंद करें', ta: 'கேட்பதை நிறுத்தவும்' },
-  'voice.auto_speak': { en: 'Auto-speak responses', hi: 'जवाब को स्वचालित रूप से बोलें', ta: 'பதில்களை தானாக பேசு' },
-  'voice.commands': { en: 'Enable voice commands', hi: 'वॉइस कमांड सक्षम करें', ta: 'குரல் கட்டளைகளை இயக்கு' },
+  'voice.listening': { en: 'Listening...', hi: 'सुन रहा है...', ta: 'কেট্কিরতু...', od: 'ଶୁଣୁଛି...' },
+  'voice.speak': { en: 'Tap to speak', hi: 'बोलने के लिए टैप करें', ta: 'পেসুবতর্ক্কু তাট্টবুম্', od: 'କହିବା ପାଇଁ ଟ୍ୟାପ କରନ୍ତୁ' },
+  'voice.stop': { en: 'Stop listening', hi: 'सुनना बंद करें', ta: 'কেট্পতৈ নিরুত্তবুম্', od: 'ଶୁଣିବା ବନ୍ଦ କରନ୍ତୁ' },
+  'voice.auto_speak': { en: 'Auto-speak responses', hi: 'जवाब को स्वচालित रूप से बोलें', ta: 'পতিল্গলৈ তানাগ পেসু', od: 'ଉତ୍ତର ସ୍ୱଚାଳିତ ଭାବେ କୁହନ୍ତୁ' },
+  'voice.commands': { en: 'Enable voice commands', hi: 'वॉइस कमांड सक্षम करें', ta: 'কুরল্ কাট্টলৈগলৈ ইয়ক্কু', od: 'ସ୍ୱର ନିର୍ଦ୍ଦେଶ ସକ୍ଷମ କରନ୍ତୁ' },
 
   // Emergency
   'emergency.call': {
     en: 'Call 108 - Medical Emergency',
     hi: '108 कॉल करें - चिकित्सा आपातकाल',
-    ta: '108 ஐ அழைக்கவும் - மருத்துவ அவசரநிலை'
+    ta: '108 ই অঝৈক্কবুম্ - মরুত্তুব অবসরনিলৈ',
+    od: '108 କୁ କଲ କରନ୍ତୁ - ଚିକିତ୍ସା ଜରୁରୀକାଳୀନ'
   },
   'emergency.numbers': {
     en: 'Emergency Contacts',
-    hi: 'आपातकालीन संपर्क',
-    ta: 'அவசர தொடர்புகள்'
+    hi: 'आपातকालीन संपর्क',
+    ta: 'অবসর তোন্দর্বুগল্',
+    od: 'ଜରୁରୀକାଳୀନ ଯୋଗାଯୋଗ'
   },
-  'emergency.medical': { en: 'Medical Emergency:', hi: 'चिकित्सा आपातकाल:', ta: 'மருத்துவ அவசரநிலை:' },
-  'emergency.ambulance': { en: 'Ambulance:', hi: 'एम्बुलेंस:', ta: 'ஆம்புலன்ஸ்:' },
-  'emergency.personal': { en: 'Personal Emergency Contact:', hi: 'व्यक्तिगत आपातकालीन संपर्क:', ta: 'தனிப்பட்ட அவசர தொடர்பு:' },
+  'emergency.medical': { en: 'Medical Emergency:', hi: 'चिकित্सा आपातকाल:', ta: 'মরুত্তুব অবসরনিলৈ:', od: 'ଚିକିତ୍ସା ଜରୁରୀକାଳୀନ:' },
+  'emergency.ambulance': { en: 'Ambulance:', hi: 'एম্বুलেंस:', ta: 'আম্बুলান্স:', od: 'ଆମ୍ବୁଲାନ୍ସ:' },
+  'emergency.personal': { en: 'Personal Emergency Contact:', hi: 'व्यক्तिगत आपातকालीन संपর্:', ta: 'তনিপ্পট্ট অবসর তোন্দর্ব:', od: 'ବ୍ୟକ୍ତିଗତ ଜରୁରୀକାଳୀନ ଯୋଗାଯୋଗ:' },
 
   // Buttons & Actions
-  'button.send': { en: 'Send', hi: 'भेजें', ta: 'அனுப்பு' },
-  'button.clear': { en: 'Clear Chat', hi: 'चैट साफ़ करें', ta: 'அரட்டையை அழிக்கவும்' },
-  'button.profile': { en: 'Profile', hi: 'प्रोफ़ाइल', ta: 'சுயவிவரம்' },
-  'button.save': { en: 'Save', hi: 'सेव करें', ta: 'சேமி' },
-  'button.cancel': { en: 'Cancel', hi: 'रद्द करें', ta: 'ரத்து செய்' },
-  'button.add': { en: 'Add', hi: 'जोड़ें', ta: 'சேர்' },
+  'button.send': { en: 'Send', hi: 'भेजें', ta: 'অনুপ্পু', od: 'ପଠାନ୍ତୁ' },
+  'button.clear': { en: 'Clear Chat', hi: 'चैट साफ़ करें', ta: 'সাট্টৈ অঝিক্কবুম্', od: 'ଚାଟ ସଫା କରନ୍তୁ' },
+  'button.profile': { en: 'Profile', hi: 'प्रोफ़ाइल', ta: 'সুয়বিবরম্', od: 'ପ୍ରୋଫାଇଲ' },
+  'button.save': { en: 'Save', hi: 'सेव करें', ta: 'সেমি', od: 'ସେଭ କରନ୍ତୁ' },
+  'button.cancel': { en: 'Cancel', hi: 'रद्द करें', ta: 'রত্তু সেয়', od: 'ବାତିଲ କରନ୍ତୁ' },
+  'button.add': { en: 'Add', hi: 'जोड़ें', ta: 'সের্', od: 'ଯୋଗ କରନ୍ତୁ' },
 
   // Notifications & Messages
-  'notification.health_reminder': { en: 'Health Reminder', hi: 'स्वास्थ्य अनुस्मारक', ta: 'உடல்நல நினைவூட்டல்' },
-  'notification.voice_disabled': { en: 'Voice Disabled', hi: 'आवाज़ अक्षम', ta: 'குரல் முடக்கப்பட்டது' },
-  'notification.enable_voice': { en: 'Please enable voice commands in your profile settings.', hi: 'कृपया अपनी प्रोफ़ाइल सेटिंग्स में वॉइस कमांड सक्षम करें।', ta: 'உங்கள் சுயவிவர அமைப்புகளில் குரல் கட்டளைகளை இயக்கவும்.' },
+  'notification.health_reminder': { en: 'Health Reminder', hi: 'स्वास্থ্য अनुস्मारक', ta: 'উগাল্নল্ নিনৈবূট্টল্', od: 'ସ୍ୱାସ୍ଥ୍ୟ ସ୍ମାରକ' },
+  'notification.voice_disabled': { en: 'Voice Disabled', hi: 'आवाज़ अक्षम', ta: 'কুরল্ মুডক্কপ্পট্ট', od: 'ସ୍ୱର ଅକ୍ଷମ' },
+  'notification.enable_voice': { en: 'Please enable voice commands in your profile settings.', hi: 'कृपया अপनी प्रोफ़ाइल सेटिंग्स में वॉइস कमांड सক্षम करें।', ta: 'উঙ্গল্ সুয়বিবর অমৈপ্পুগলিল্ কুরল্ কাট্টলৈগলৈ ইয়ক্কবুম্।', od: 'ଦୟାକରି ଆপଣଙ୍କ ପ୍ରୋଫାଇଲ ସେଟିଂସରେ ସ୍ୱର ନିର୍ଦ୍ଦେଶ ସକ୍ଷମ କରନ୍ତୁ।' },
 
   // Status Messages
-  'status.online': { en: 'Online & Personalized', hi: 'ऑनलाइन और व्यक्तिगत', ta: 'ஆன்லைன் & தனிப்பயனாக்கப்பட்டது' },
-  'status.active': { en: 'Active', hi: 'सक्रिय', ta: 'செயலில் உள்ளது' },
-  'status.loading': { en: 'Loading your personalized AI Health Assistant...', hi: 'आपका व्यक्तिगत AI स्वास्थ्य सहायक लोड हो रहा है...', ta: 'உங்கள் தனிப்பயனாக்கப்பட்ட AI உடல்நல உதவியாளர் ஏற்றப்படுகிறது...' },
+  'status.online': { en: 'Online & Personalized', hi: 'ऑनलाइन और व्यक्तिगत', ta: 'অনলৈন & তনিপ্পয়নাক্কপ্पট্ট', od: 'ଅନଲାଇନ ଏବଂ ବ୍ୟକ୍ତିଗତ' },
+  'status.active': { en: 'Active', hi: 'सक্रিয়', ta: 'সেয়লিল্ উল্ল', od: 'ସକ୍ରିୟ' },
+  'status.loading': { en: 'Loading your personalized AI Health Assistant...', hi: 'आपका व्यक्तिगত AI स्वास্থ্য सहायক लोड हो रहा है...', ta: 'উঙ্গল् তনিপ্পয়নাক্কপ্পট্ট AI উগাল্নল্ উতবিয়াল্র্ লোড সেয়য়প্পডুগিরতু...', od: 'ଆପଣଙ୍କ ବ୍ୟକ୍ତିଗତ AI ସ୍ୱାସ୍ଥ୍ୟ ସହାୟକ ଲୋଡ ହେଉଛି...' },
 
   // Form Fields
-  'form.name': { en: 'Name', hi: 'नाम', ta: 'பெயர்' },
-  'form.age': { en: 'Age', hi: 'उम्र', ta: 'வயது' },
-  'form.gender': { en: 'Gender', hi: 'लिंग', ta: 'பாலினம்' },
-  'form.location': { en: 'Location', hi: 'स्थान', ta: 'இடம்' },
-  'form.phone': { en: 'Phone Number', hi: 'फ़ोन नंबर', ta: 'தொலைபேசி எண்' },
-  'form.relation': { en: 'Relationship', hi: 'रिश्ता', ta: 'உறவு' },
+  'form.name': { en: 'Name', hi: 'नाम', ta: 'পেয়র্', od: 'ନାମ' },
+  'form.age': { en: 'Age', hi: 'उम्र', ta: 'বয়সু', od: 'ବୟସ' },
+  'form.gender': { en: 'Gender', hi: 'लिंग', ta: 'পালিনম্', od: 'ଲିଙ୍ଗ' },
+  'form.location': { en: 'Location', hi: 'स्थান', ta: 'ইডম্', od: 'ସ୍ଥାନ' },
+  'form.phone': { en: 'Phone Number', hi: 'फ़ोन नंबर', ta: 'তোলৈপেসি এন্', od: 'ଫୋନ ନମ୍ବର' },
+  'form.relation': { en: 'Relationship', hi: 'रिश्ता', ta: 'উরবু', od: 'ସମ୍ପର୍କ' },
 
   // Scheduling
-  'schedule.title': { en: 'Health Appointments', hi: 'स्वास्थ्य अपॉइंटमेंट', ta: 'உடல்நல சந்திப்புகள்' },
-  'schedule.upcoming': { en: 'Upcoming Appointments', hi: 'आगामी अपॉइंटमेंट', ta: 'வரவிருக்கும் சந்திப்புகள்' },
-  'schedule.book_new': { en: 'Book New Appointment', hi: 'नई अपॉइंटमेंट बुक करें', ta: 'புதிய சந்திப்பை பதிவு செய்யவும்' },
+  'schedule.title': { en: 'Health Appointments', hi: 'स्वास্থ্য अपॉइंटमेंट', ta: 'উগাল্নল্ সন্ধিপ্পুগল্', od: 'ସ୍ୱাସ୍ଥ୍ୟ ନିଯୁକ୍ତି' },
+  'schedule.upcoming': { en: 'Upcoming Appointments', hi: 'आगামी अपॉइंटमेंट', ta: 'বরবিরুক্কুম্ সন্ধিপ্পুগল্', od: 'ଆଗାମୀ ନିଯୁକ୍ତି' },
+  'schedule.book_new': { en: 'Book New Appointment', hi: 'नई अपॉइंटमेंট बुक करें', ta: 'পুতিয় সন্ধিপ্পৈ পতিবু সেয়যবুম্', od: 'ନୂଆ ନିଯୁକ୍ତି ବୁକ କରନ୍ତୁ' },
 
   // Medical History
-  'history.title': { en: 'Medical History', hi: 'चिकित्सा इतिहास', ta: 'மருத்துவ வரலாறு' },
-  'history.add_record': { en: 'Add Record', hi: 'रिकॉर्ड जोड़ें', ta: 'பதிவைச் சேர்க்கவும்' },
+  'history.title': { en: 'Medical History', hi: 'चिकित্সा इतिहास', ta: 'মরুত্তুব বরলারু', od: 'ଚିକିତ୍ସା ଇତିହାସ' },
+  'history.add_record': { en: 'Add Record', hi: 'रिकॉর্ड जोड़ें', ta: 'পতিবৈ সের্ক্কবুম্', od: 'ରେକର୍ଡ ଯୋଗ କରନ୍ତୁ' },
 
   // Vaccination
-  'vaccine.reminders': { en: 'Vaccination Reminders', hi: 'टीकाकरण अनुस्मारक', ta: 'தடுப்பூசி நினைவூட்டல்கள்' },
-  'vaccine.schedule': { en: 'Vaccination Schedule', hi: 'टीकाकरण अनुसूची', ta: 'தடுப்பூசி அட்டவணை' },
+  'vaccine.reminders': { en: 'Vaccination Reminders', hi: 'टीकाकरण रिमाইंडর', ta: 'তডুপ্পূসি নিনৈবূট্টল্গল্', od: 'ଟିକାକରଣ ସ୍ମାରକ' },
+  'vaccine.schedule': { en: 'Vaccination Schedule', hi: 'टीकाकরण अनुसूची', ta: 'তডুপ্পূসি অট্টবনৈ', od: 'ଟିକାକରଣ ସୂଚୀ' },
 
   // Diseases
-  'disease.info': { en: 'Disease Information', hi: 'रोग की जानकारी', ta: 'நோย் தகவல்' },
-  'disease.symptoms': { en: 'Symptoms', hi: 'लक्षण', ta: 'அறிகுறிகள்' },
-  'disease.prevention': { en: 'Prevention', hi: 'रोकथाम', ta: 'தடுப்பு' }
+  'disease.info': { en: 'Disease Information', hi: 'रोग की जानकारी', ta: 'নোয় তকবল্', od: 'ରୋଗ ସୂଚନା' },
+  'disease.symptoms': { en: 'Symptoms', hi: 'लक्षण', ta: 'অরিকুরিগল্', od: 'ଲକ୍ଷଣ' },
+  'disease.prevention': { en: 'Prevention', hi: 'रोकथाम', ta: 'তडুপ্পু', od: 'ପ୍ରତିରୋଧ' },
+
+  // Hospital Finder
+  'hospital.finder': { en: 'Find Nearby Hospitals', hi: 'नजदीकी अस্पताল खोजें', ta: 'অরুগিল্ উল্ল মরুত্তুবমনৈগলৈক্ কান্ডররিযবুম্', od: 'ନିକଟବର୍ତ୍ତୀ ଡାକ୍ତରଖାନା ଖୋଜନ୍ତୁ' },
+  'hospital.search': { en: 'Hospital Search', hi: 'अस্পताल खोज', ta: 'মরুত্তুবমনৈ তেডল্', od: 'ଡାକ୍ତରଖାନା ଖୋଜ' },
+  'hospital.emergency_only': { en: 'Emergency services only', hi: 'केवल आपातকालीन सेवाएं', ta: 'অবসর সেবৈগল্ মাট্টুম্', od: 'କେବଳ ଜରୁରୀକାଳୀନ ସେବା' },
+  'hospital.search_hospitals': { en: 'Search Hospitals', hi: 'अস্पताल खोजें', ta: 'মরুত্তুবমনৈগলৈত্ তেডুঙ্গল্', od: 'ଡାକ୍ତରଖାନା ଖୋଜନ୍ତୁ' },
+  'hospital.searching': { en: 'Searching...', hi: 'खोज रहे हैं...', ta: 'তেডি বরুগিরোম্...', od: 'ଖୋଜୁଛି...' },
+  'hospital.results': { en: 'Search Results', hi: 'खोज परिणाम', ta: 'তেডল् পরিনাম্', od: 'ଖୋଜ ଫଳାଫଳ' },
+  'hospital.found': { en: 'hospitals found', hi: 'अस্পताल मिले', ta: 'মরুত্তুবমনৈগল্ কান্ডেত্তপ্পাট্টন', od: 'ଡାକ୍ତରଖାନା ମିଳିଲା' },
+  'hospital.specialties': { en: 'Specialties:', hi: 'विशেषताएं:', ta: 'বিশেষত্বঙ্গল্:', od: 'ବିଶେଷତା:' },
+  'hospital.beds_available': { en: 'beds available', hi: 'बेड उपलब्ध', ta: 'পদুক্কৈগল্ উপলব্ধ', od: 'ଶଯ୍ୟା ଉପଲବ୍ଧ' },
+  'hospital.call': { en: 'Call', hi: 'कॉल करें', ta: 'कল् সেয়যবুম্', od: 'କଲ କରନ୍ତୁ' },
+  'hospital.emergency': { en: 'Emergency', hi: 'आपातकाल', ta: 'অবসরনিলৈ', od: 'ଜରୁରୀକାଳୀন' },
+  'hospital.directions': { en: 'Directions', hi: 'दिशा-निर्देश', ta: 'দিশৈগল্', od: 'ଦିଗଦର୍ଶନ' },
+  'hospital.no_hospitals': { en: 'No hospitals found', hi: 'कोई अस্পताল नहीं मिला', ta: 'এতুম্ মরুত্তুবমনৈয়ুম্ কান্ডাকাত্তিল্লৈ', od: 'କୌଣସି ଡାକ୍ତରଖାନା ମିଳିଲା ନାହିଁ' },
+
+  // Appointment Scheduler  
+  'appointments.title': { en: 'Health Appointments', hi: 'स्वास্থ্য अपॉइंटमेंट', ta: 'উগাল্নল্ সন্ধিপ্পুगল্', od: 'ସ୍ୱାস୍ଥ୍ୟ ନିଯୁକ୍ତି' },
+  'appointments.upcoming': { en: 'Upcoming Appointments', hi: 'आगामी अपॉइंটमेंट', ta: 'বরবিরুক্কুম্ সন্ধিপ্পুগল্', od: 'ଆଗାମୀ ନିଯୁକ୍ତି' },
+  'appointments.past': { en: 'Past Appointments', hi: 'पिछली अपॉइंटमेंট', ta: 'কাডন্ত সন্ধিপ্পুগল্', od: 'ଅତୀତ ନିଯୁକ୍ତି' },
+  'appointments.book_new': { en: 'Book New Appointment', hi: 'नई अपॉइंटमेंट बুक करें', ta: 'পুতিয় সন্ধিপ্পৈ পতিবু সেয়যবুম্', od: 'ନୂଆ ନିଯୁକ୍ତି ବୁକ କରନ୍ତୁ' },
+  'appointments.confirmed': { en: 'Confirmed', hi: 'पुष्ट', ta: 'উরুতিপ্পডুত্তপ্পট্ট', od: 'ନିଶ୍ଚିତ' },
+  'appointments.telemedicine': { en: 'Telemedicine', hi: 'टेलीमेडिसिन', ta: 'তেলিমেডিসিন্', od: 'ଟେଲିମେଡିସିନ' },
+  'appointments.with_reminders': { en: 'With Reminders', hi: 'रिमाइंडर के साथ', ta: 'নিনৈবূট্টল্গলোডু', od: 'ସ୍ମାରକ ସହିତ' },
+
+  // Vaccination Reminders
+  'reminders.vaccination': { en: 'Vaccination Reminders', hi: 'टीकाकरण रिमाइंडर', ta: 'তডুপ্পূসি নিনৈবূট্টল্গল্', od: 'ଟିକାକରଣ ସ୍ମାରକ' },
+  'reminders.upcoming': { en: 'Upcoming', hi: 'आगामी', ta: 'বরবিরুক্কুম্', od: 'ଆଗାମୀ' },
+  'reminders.overdue': { en: 'Overdue', hi: 'अतिदेय', ta: 'কালাবধি কাডিন্ত', od: 'ସମୟ ଅତିକ୍ରମ' },
+  'reminders.completed': { en: 'Completed', hi: 'पूर्ण', ta: 'মুডিন্ত', od: 'ସମ୍ପୂର୍ଣ୍ଣ' },
+  'reminders.high_priority': { en: 'High Priority', hi: 'उच্চ प্राथমिকता', ta: 'উয়র্ন্ত প্রাতমিকতৈ', od: 'ଉଚ୍ଚ ପ୍ରାଥମିକତା' },
+  'reminders.mark_completed': { en: 'Mark Completed', hi: 'पूर্ণ के रूप में चिह्नित करें', ta: 'মুডিন্তু এন্রু অঙ্কিডবুম্', od: 'ସମ୍ପୂର୍ଣ୍ଣ ବୋଲି ଚିହ୍ନିତ କରନ୍ତୁ' },
+  'reminders.find_centers': { en: 'Find Centers', hi: 'केंद্र खोजें', ta: 'কেন্দ্রঙ্গলৈ কান্ডররিযবুম্', od: 'କେନ୍ଦ୍ର ଖୋଜନ୍ତୁ' }
 };
 
 // Create context with safe defaults
@@ -191,7 +238,7 @@ export const SafeLanguageProvider: React.FC<{ children: ReactNode }> = ({ childr
   useEffect(() => {
     try {
       const savedLanguage = localStorage.getItem('healthbot-language');
-      if (savedLanguage && ['en', 'hi', 'ta'].includes(savedLanguage)) {
+      if (savedLanguage && ['en', 'hi', 'ta', 'od'].includes(savedLanguage)) {
         setLanguage(savedLanguage as SupportedLanguage);
       }
     } catch (error) {
