@@ -33,7 +33,7 @@ export const QuickActions = () => {
       icon: <MapPin className="w-5 h-5" />,
       label: "Find Hospitals",
       description: "Locate nearby hospitals",
-      action: "/hospitals",
+      action: () => { document.getElementById('hospital-finder')?.scrollIntoView({ behavior: 'smooth' }); },
       variant: "outline"
     },
     {
