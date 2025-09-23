@@ -51,7 +51,7 @@ const Hero = () => {
                 <div className="text-sm text-muted-foreground">Accuracy Rate</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-health-secondary">3</div>
+                <div className="text-2xl font-bold text-health-secondary">4</div>
                 <div className="text-sm text-muted-foreground">Languages</div>
               </div>
               <div className="text-center">

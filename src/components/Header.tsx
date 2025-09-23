@@ -13,7 +13,8 @@ const Header = () => {
   const languages = [
     { code: 'en' as const, name: 'English', flag: '🇬🇧' },
     { code: 'hi' as const, name: 'हिंदी', flag: '🇮🇳' },
-    { code: 'ta' as const, name: 'தமிழ்', flag: '🇮🇳' }
+    { code: 'ta' as const, name: 'தமிழ்', flag: '🇮🇳' },
+    { code: 'od' as const, name: 'ଓଡ଼ିଆ', flag: '🇮🇳' }
   ];
 
   const isHomePage = location.pathname === '/';
@@ -64,12 +65,12 @@ const Header = () => {
               >
                 {t('nav.chat')}
               </button>
-              <button 
-                onClick={() => document.getElementById('hospital-finder')?.scrollIntoView({ behavior: 'smooth' })}
-                className="text-sm font-medium hover:text-health-primary transition-colors"
-              >
-                Find Hospitals
-              </button>
+               <button 
+                 onClick={() => document.getElementById('hospital-finder')?.scrollIntoView({ behavior: 'smooth' })}
+                 className="text-sm font-medium hover:text-health-primary transition-colors"
+               >
+                 {t('hospital.finder')}
+               </button>
               <button 
                 onClick={() => document.getElementById('disease-info')?.scrollIntoView({ behavior: 'smooth' })}
                 className="text-sm font-medium hover:text-health-primary transition-colors"

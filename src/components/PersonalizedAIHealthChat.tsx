@@ -76,7 +76,8 @@ const PersonalizedAIHealthChat = () => {
   const languages = [
     { code: 'en' as const, name: 'English', native: 'English', flag: '🇬🇧' },
     { code: 'hi' as const, name: 'Hindi', native: 'हिंदी', flag: '🇮🇳' },
-    { code: 'ta' as const, name: 'Tamil', native: 'தமிழ்', flag: '🇮🇳' }
+    { code: 'ta' as const, name: 'Tamil', native: 'தমিল', flag: '🇮🇳' },
+    { code: 'od' as const, name: 'Odia', native: 'ଓଡ଼ିଆ', flag: '🇮🇳' }
   ];
 
   // Initialize chat session on component mount
