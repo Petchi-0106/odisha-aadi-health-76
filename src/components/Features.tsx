@@ -15,7 +15,7 @@ const Features = () => {
     {
       icon: MessageSquare,
       title: "Multilingual AI Chat",
-      description: "Chat in English, Hindi, Odia, or Tamil with 80%+ accuracy in health responses",
+      description: "Chat in English, Hindi, or Tamil with 80%+ accuracy in health responses",
       color: "text-health-primary"
     },
     {

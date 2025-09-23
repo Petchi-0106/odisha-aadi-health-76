@@ -28,7 +28,7 @@ export const useSafeVoiceRecognition = (): VoiceRecognitionHook => {
   const getLanguageCode = (lang: string) => {
     switch (lang) {
       case 'hi': return 'hi-IN';
-      case 'or': return 'or-IN';
+      case 'ta': return 'ta-IN';
       default: return 'en-IN';
     }
   };

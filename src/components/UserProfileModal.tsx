@@ -112,14 +112,14 @@ export const UserProfileModal = ({ children }: UserProfileModalProps) => {
                 </div>
                 <div>
                   <Label htmlFor="language">{t('language.select')}</Label>
-                  <Select value={userProfile.preferredLanguage} onValueChange={(value: 'en' | 'hi' | 'or') => updateProfile({ preferredLanguage: value })}>
+                  <Select value={userProfile.preferredLanguage} onValueChange={(value: 'en' | 'hi' | 'ta') => updateProfile({ preferredLanguage: value })}>
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="en">🇬🇧 {t('language.english')}</SelectItem>
                       <SelectItem value="hi">🇮🇳 {t('language.hindi')}</SelectItem>
-                      <SelectItem value="or">🏴‍☠️ {t('language.odia')}</SelectItem>
+                      <SelectItem value="ta">🇮🇳 {t('language.tamil')}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

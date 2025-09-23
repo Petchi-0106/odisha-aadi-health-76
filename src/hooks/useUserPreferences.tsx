@@ -6,7 +6,7 @@ export interface UserProfile {
   age?: number;
   gender?: 'male' | 'female' | 'other';
   location: string;
-  preferredLanguage: 'en' | 'hi' | 'or';
+  preferredLanguage: 'en' | 'hi' | 'ta';
   medicalConditions: string[];
   allergies: string[];
   emergencyContact?: {

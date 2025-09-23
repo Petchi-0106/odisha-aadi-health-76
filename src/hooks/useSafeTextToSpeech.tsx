@@ -35,8 +35,8 @@ export const useSafeTextToSpeech = (): TextToSpeechHook => {
         switch (language) {
           case 'hi':
             return voice.lang.startsWith('hi') || voice.lang.includes('IN');
-          case 'or':
-            return voice.lang.includes('or') || voice.lang.includes('IN');
+          case 'ta':
+            return voice.lang.includes('ta') || voice.lang.includes('IN');
           default:
             return voice.lang.startsWith('en');
         }
@@ -104,8 +104,8 @@ export const useSafeTextToSpeech = (): TextToSpeechHook => {
         case 'hi':
           utterance.lang = 'hi-IN';
           break;
-        case 'or':
-          utterance.lang = 'or-IN';
+        case 'ta':
+          utterance.lang = 'ta-IN';
           break;
         default:
           utterance.lang = 'en-IN';

@@ -13,7 +13,6 @@ const Header = () => {
   const languages = [
     { code: 'en' as const, name: 'English', flag: '🇬🇧' },
     { code: 'hi' as const, name: 'हिंदी', flag: '🇮🇳' },
-    { code: 'or' as const, name: 'ଓଡ଼ିଆ', flag: '🏴‍☠️' },
     { code: 'ta' as const, name: 'தமிழ்', flag: '🇮🇳' }
   ];
 
@@ -53,28 +52,43 @@ const Header = () => {
             </Link>
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-6">
-            <Link to="/" className="text-sm font-medium hover:text-health-primary transition-colors flex items-center space-x-1">
-              <Home className="w-4 h-4" />
-              <span>Home</span>
-            </Link>
-            <a href="#ai-chatbot" className="text-sm font-medium hover:text-health-primary transition-colors">
-              AI Chatbot
-            </a>
-            <Link to="/hospitals" className="text-sm font-medium hover:text-health-primary transition-colors">
-              Find Hospitals
-            </Link>
-            <a href="#disease-info" className="text-sm font-medium hover:text-health-primary transition-colors">
-              Disease Info
-            </a>
-            <a href="#vaccination-schedule" className="text-sm font-medium hover:text-health-primary transition-colors">
-              Vaccination
-            </a>
-            <a href="#emergency-services" className="text-sm font-medium hover:text-health-primary transition-colors">
-              Emergency
-            </a>
-          </nav>
+            {/* Desktop Navigation */}
+            <nav className="hidden md:flex items-center space-x-6">
+              <Link to="/" className="text-sm font-medium hover:text-health-primary transition-colors flex items-center space-x-1">
+                <Home className="w-4 h-4" />
+                <span>Home</span>
+              </Link>
+              <button 
+                onClick={() => document.getElementById('ai-chatbot')?.scrollIntoView({ behavior: 'smooth' })}
+                className="text-sm font-medium hover:text-health-primary transition-colors"
+              >
+                AI Chatbot
+              </button>
+              <button 
+                onClick={() => document.getElementById('hospital-finder')?.scrollIntoView({ behavior: 'smooth' })}
+                className="text-sm font-medium hover:text-health-primary transition-colors"
+              >
+                Find Hospitals
+              </button>
+              <button 
+                onClick={() => document.getElementById('disease-info')?.scrollIntoView({ behavior: 'smooth' })}
+                className="text-sm font-medium hover:text-health-primary transition-colors"
+              >
+                Disease Info
+              </button>
+              <button 
+                onClick={() => document.getElementById('vaccination-schedule')?.scrollIntoView({ behavior: 'smooth' })}
+                className="text-sm font-medium hover:text-health-primary transition-colors"
+              >
+                Vaccination
+              </button>
+              <button 
+                onClick={() => document.getElementById('emergency-services')?.scrollIntoView({ behavior: 'smooth' })}
+                className="text-sm font-medium hover:text-health-primary transition-colors"
+              >
+                Emergency
+              </button>
+            </nav>
 
           {/* Language & Emergency */}
           <div className="flex items-center space-x-2">

@@ -302,7 +302,7 @@ const PersonalizedAIHealthChat = () => {
                             <p className="text-sm font-medium text-health-primary mb-1">
                               {language === 'en' && 'Health Profile Active'}
                               {language === 'hi' && 'स्वास्थ्य प्रोफ़ाइल सक्रिय'}
-                              {language === 'or' && 'ସ୍ୱାସ୍ଥ୍ୟ ପ୍ରୋଫାଇଲ୍ ସକ୍ରିୟ'}
+                              {language === 'ta' && 'உடல்நல சுயவிவரம் செயல்படுகிறது'}
                             </p>
                             <div className="flex flex-wrap gap-1">
                               {userProfile.medicalConditions.map((condition, i) => (

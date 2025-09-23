@@ -50,8 +50,7 @@ const HospitalFinder = () => {
           district: district || searchQuery,
           specialty: specialty,
           location: searchQuery,
-          emergency_only: emergencyOnly,
-          state: 'Odisha'
+          emergency_only: emergencyOnly
         }
       });
 
@@ -154,7 +153,7 @@ const HospitalFinder = () => {
                 <div>
                   <label className="block text-sm font-medium mb-2">Location/District</label>
                   <Input
-                    placeholder="e.g., Bhubaneswar, Cuttack"
+                    placeholder="e.g., New York, California"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                   />
@@ -162,7 +161,7 @@ const HospitalFinder = () => {
                 <div>
                   <label className="block text-sm font-medium mb-2">District</label>
                   <Input
-                    placeholder="e.g., Khordha, Cuttack"
+                    placeholder="e.g., Manhattan, Brooklyn"
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
                   />
