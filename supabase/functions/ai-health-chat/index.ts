@@ -1,0 +1,163 @@
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4'
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+}
+
+serve(async (req) => {
+  if (req.method === 'OPTIONS') {
+    return new Response('ok', { headers: corsHeaders })
+  }
+
+  try {
+    const { message, language = 'en', userId, location } = await req.json()
+    
+    const geminiApiKey = Deno.env.get('GEMINI_API_KEY')
+    const govApiKey = Deno.env.get('GOV_DATABASE_API_KEY')
+    
+    if (!geminiApiKey) {
+      throw new Error('Gemini API key not configured')
+    }
+
+    // Create Supabase client
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!
+    const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+    const supabase = createClient(supabaseUrl, supabaseKey)
+
+    // Fetch relevant health data from government database and local DB
+    const [healthNews, vaccines, outbreaks] = await Promise.all([
+      supabase.from('health_news').select('*').eq('is_active', true).limit(5),
+      supabase.from('vaccines').select('*').limit(10),
+      supabase.from('outbreaks').select('*').eq('is_active', true).limit(3)
+    ])
+
+    // Prepare context for AI
+    const healthContext = {
+      currentAlerts: outbreaks.data || [],
+      availableVaccines: vaccines.data || [],
+      recentNews: healthNews.data || [],
+      userLocation: location || 'Odisha, India'
+    }
+
+    // Create system prompt with health context
+    const systemPrompt = `You are HealthBot Odisha, an AI health assistant for the people of Odisha, India. You provide accurate medical information, disease awareness, vaccination schedules, and health guidance.
+
+IMPORTANT GUIDELINES:
+- Always respond in ${language === 'hi' ? 'Hindi' : language === 'or' ? 'Odia' : 'English'}
+- Be empathetic and culturally sensitive
+- For medical emergencies, always recommend calling 108
+- Provide practical, actionable health advice
+- Use simple language that rural populations can understand
+- Include local health context when relevant
+
+CURRENT HEALTH CONTEXT:
+Active Disease Outbreaks: ${JSON.stringify(healthContext.currentAlerts)}
+Available Vaccines: ${JSON.stringify(healthContext.availableVaccines)}
+Recent Health News: ${JSON.stringify(healthContext.recentNews)}
+
+EMERGENCY NUMBERS:
+- Medical Emergency: 108
+- Ambulance: 108
+- Women Helpline: 1091
+- Child Helpline: 1098
+
+Remember to always prioritize user safety and encourage consulting healthcare professionals for serious conditions.`
+
+    // Call Gemini AI
+    const geminiResponse = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${geminiApiKey}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [
+              {
+                text: systemPrompt
+              },
+              {
+                text: `User Question: ${message}`
+              }
+            ]
+          }
+        ],
+        generationConfig: {
+          temperature: 0.7,
+          topK: 40,
+          topP: 0.95,
+          maxOutputTokens: 1024,
+        },
+        safetySettings: [
+          {
+            category: "HARM_CATEGORY_HARASSMENT",
+            threshold: "BLOCK_MEDIUM_AND_ABOVE"
+          },
+          {
+            category: "HARM_CATEGORY_HATE_SPEECH", 
+            threshold: "BLOCK_MEDIUM_AND_ABOVE"
+          },
+          {
+            category: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+            threshold: "BLOCK_MEDIUM_AND_ABOVE"
+          },
+          {
+            category: "HARM_CATEGORY_DANGEROUS_CONTENT",
+            threshold: "BLOCK_MEDIUM_AND_ABOVE"
+          }
+        ]
+      }),
+    })
+
+    if (!geminiResponse.ok) {
+      throw new Error(`Gemini API error: ${geminiResponse.status}`)
+    }
+
+    const geminiData = await geminiResponse.json()
+    const aiResponse = geminiData.candidates?.[0]?.content?.parts?.[0]?.text || "I apologize, but I couldn't generate a response. Please try again or contact emergency services if this is urgent."
+
+    // Log the conversation for analytics (optional)
+    if (userId) {
+      await supabase.from('chat_logs').insert({
+        user_id: userId,
+        message: message,
+        response: aiResponse,
+        language: language,
+        location: location
+      })
+    }
+
+    return new Response(
+      JSON.stringify({ 
+        response: aiResponse,
+        context: healthContext,
+        emergency_numbers: {
+          medical: "108",
+          ambulance: "108", 
+          women_helpline: "1091",
+          child_helpline: "1098"
+        }
+      }),
+      { 
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
+      }
+    )
+  } catch (error) {
+    console.error('Error in AI health chat:', error)
+    return new Response(
+      JSON.stringify({ 
+        error: 'Failed to process your health query. For emergencies, please call 108.',
+        emergency_numbers: {
+          medical: "108",
+          ambulance: "108"
+        }
+      }),
+      { 
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
+      }
+    )
+  }
+})

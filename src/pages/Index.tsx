@@ -1,9 +1,12 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
-import ChatDemo from "@/components/ChatDemo";
+import AIHealthChat from "@/components/AIHealthChat";
 import DiseaseInfo from "@/components/DiseaseInfo";
 import VaccinationSchedule from "@/components/VaccinationSchedule";
+import VaccinationReminders from "@/components/VaccinationReminders";
+import MedicalHistory from "@/components/MedicalHistory";
+import SMSWhatsAppIntegration from "@/components/SMSWhatsAppIntegration";
 import EmergencyServices from "@/components/EmergencyServices";
 import Footer from "@/components/Footer";
 
@@ -13,9 +16,12 @@ const Index = () => {
       <Header />
       <Hero />
       <Features />
-      <ChatDemo />
+      <AIHealthChat />
       <DiseaseInfo />
       <VaccinationSchedule />
+      <VaccinationReminders />
+      <MedicalHistory />
+      <SMSWhatsAppIntegration />
       <EmergencyServices />
       <Footer />
     </div>
