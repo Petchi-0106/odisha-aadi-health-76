@@ -162,8 +162,12 @@ const AppointmentScheduler = () => {
     .filter(apt => apt.date < new Date())
     .sort((a, b) => b.date.getTime() - a.date.getTime());
 
+  console.log('AppointmentScheduler rendered, isBooking:', isBooking);
+
   return (
-    <section id="appointment-scheduler" className="py-16 bg-gradient-to-br from-health-primary/5 to-health-secondary/5">
+    <section id="appointment-scheduler" className="py-16 bg-gradient-to-br from-health-primary/5 to-health-secondary/5"
+      onClick={() => console.log('Section clicked')}
+    >
       <div className="container mx-auto px-4 max-w-7xl">
         {/* Header Section */}
         <motion.div 
@@ -253,16 +257,28 @@ const AppointmentScheduler = () => {
                   <h3 className="text-xl font-bold mb-4">Book New Appointment</h3>
                   <Dialog open={isBooking} onOpenChange={setIsBooking}>
                     <DialogTrigger asChild>
-                      <Button variant="secondary" size="lg" className="w-full">
+                      <Button 
+                        variant="secondary" 
+                        size="lg" 
+                        className="w-full"
+                        onClick={(e) => {
+                          console.log('Button clicked, opening dialog');
+                          console.log('Current isBooking state:', isBooking);
+                          setIsBooking(true);
+                        }}
+                      >
                         <Plus className="w-5 h-5 mr-2" />
                         {t('schedule.book_new')}
                       </Button>
                     </DialogTrigger>
-                    <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto">
+                    <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto bg-white dark:bg-gray-800 border-2 border-gray-300 shadow-xl z-[100] fixed">
+                      <div className="p-4 bg-blue-100 mb-4 rounded">
+                        <p>Debug: Dialog is open and rendering</p>
+                      </div>
                       <DialogHeader>
-                        <DialogTitle>{t('schedule.book_new_title')}</DialogTitle>
+                        <DialogTitle>Book New Appointment</DialogTitle>
                         <DialogDescription>
-                          {t('schedule.book_description')}
+                          Fill in the details below to schedule your appointment with a healthcare provider.
                         </DialogDescription>
                       </DialogHeader>
                       
