@@ -62,18 +62,161 @@ const HospitalFinder = () => {
 
       if (error) throw error;
 
-      if (data?.success) {
-        setHospitals(data.hospitals || []);
-        toast.success(`Found ${data.total_found} hospitals`);
+      if (data?.success && Array.isArray(data.hospitals)) {
+        if (data.hospitals.length > 0) {
+          setHospitals(data.hospitals || []);
+          toast.success(`Found ${data.total_found} hospitals`);
+        } else {
+          // Fallback: parse local CSV on the client
+          const csvHospitals = await fallbackSearchFromCSV({
+            location: searchQuery,
+            district: district || searchQuery,
+            specialty,
+            emergency_only: emergencyOnly,
+          });
+          setHospitals(csvHospitals);
+          toast[csvHospitals.length ? 'success' : 'info'](
+            csvHospitals.length ? `Found ${csvHospitals.length} hospitals (CSV fallback)` : 'No hospitals found'
+          );
+        }
       } else {
         throw new Error(data?.message || 'Search failed');
       }
     } catch (error) {
       console.error('Hospital search error:', error);
-      toast.error('Failed to search hospitals. Please try again.');
-      setHospitals([]);
+      // Fallback on error too
+      try {
+        const csvHospitals = await fallbackSearchFromCSV({
+          location: searchQuery,
+          district: district || searchQuery,
+          specialty,
+          emergency_only: emergencyOnly,
+        });
+        setHospitals(csvHospitals);
+        toast[csvHospitals.length ? 'success' : 'error'](
+          csvHospitals.length ? `Found ${csvHospitals.length} hospitals (CSV fallback)` : 'Failed to search hospitals. Please try again.'
+        );
+      } catch (e) {
+        console.error('CSV fallback error:', e);
+        toast.error('Failed to search hospitals. Please try again.');
+        setHospitals([]);
+      }
     } finally {
       setLoading(false);
+    }
+  };
+
+  // Client-side CSV fallback parser and filter
+  const fallbackSearchFromCSV = async (filters: {
+    district?: string;
+    specialty?: string;
+    location?: string;
+    emergency_only?: boolean;
+  }): Promise<Hospital[]> => {
+    try {
+      const res = await fetch('/data/hospitals_data.csv', { cache: 'no-store' });
+      if (!res.ok) throw new Error('CSV not found');
+      const csvText = await res.text();
+      const lines = csvText.split('\n').filter(l => l.trim());
+      if (lines.length <= 1) return [];
+
+      const parseCSVLine = (line: string): string[] => {
+        const values: string[] = [];
+        let current = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            inQuotes = !inQuotes;
+          } else if (ch === ',' && !inQuotes) {
+            values.push(current.trim());
+            current = '';
+          } else {
+            current += ch;
+          }
+        }
+        values.push(current.trim());
+        return values;
+      };
+
+      const hospitals: Hospital[] = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseCSVLine(lines[i]);
+        if (cols.length < 3) continue;
+        const name = cols[0]?.replace(/"/g, '').trim();
+        const address = cols[1]?.replace(/"/g, '').trim();
+        const city = cols[2]?.replace(/"/g, '').trim();
+        if (!name) continue;
+
+        const phoneMatch = address?.match(/(\d{2,4}[-\s]?\d{6,8}|\d{10,12})/g);
+        const phone = phoneMatch ? phoneMatch[0] : '';
+        const cleanAddress = address?.replace(/Tel\.?\s*No\.?\s*[\d\s-\(\)]+/gi, '').replace(/Mob\.?\s*No\.?\s*[\d\s-\(\)]+/gi, '').trim();
+
+        const derivedState = city?.toLowerCase().includes('delhi') ? 'Delhi' :
+          city?.toLowerCase().includes('mumbai') ? 'Maharashtra' :
+          city?.toLowerCase().includes('hyderabad') ? 'Telangana' :
+          city?.toLowerCase().includes('chennai') ? 'Tamil Nadu' :
+          city?.toLowerCase().includes('pune') ? 'Maharashtra' :
+          city?.toLowerCase().includes('bengaluru') || city?.toLowerCase().includes('bangalore') ? 'Karnataka' :
+          'India';
+
+        const lowerName = name.toLowerCase();
+        const category = lowerName.includes('eye') ? 'Eye Care' :
+          lowerName.includes('dental') ? 'Dental Care' :
+          lowerName.includes('diagnostic') ? 'Diagnostic Center' :
+          lowerName.includes('hospital') ? 'General Hospital' : 'Healthcare Center';
+
+        const specialties = lowerName.includes('eye') ? 'Ophthalmology' :
+          lowerName.includes('dental') ? 'Dentistry' :
+          lowerName.includes('cancer') ? 'Oncology' :
+          lowerName.includes('maternity') ? 'Obstetrics & Gynecology' :
+          lowerName.includes('diagnostic') ? 'Diagnostic Services' : 'General Medicine';
+
+        hospitals.push({
+          name,
+          location: city || '',
+          district: city || '',
+          state: derivedState,
+          category,
+          care_type: 'Specialized',
+          specialties,
+          facilities: 'OPD, Consultation',
+          phone,
+          mobile: phone,
+          emergency: phone,
+          ambulance: '',
+          address: cleanAddress || address || '',
+          coordinates: '',
+          beds: '',
+          emergency_services: lowerName.includes('emergency') ? 'Yes' : ''
+        });
+      }
+
+      // Apply filters (case-insensitive)
+      const matches = hospitals.filter(h => {
+        const byDistrict = filters.district ? (
+          h.district?.toLowerCase().includes(filters.district.toLowerCase()) ||
+          h.location?.toLowerCase().includes(filters.district.toLowerCase()) ||
+          h.address?.toLowerCase().includes(filters.district.toLowerCase()) ||
+          h.name?.toLowerCase().includes(filters.district.toLowerCase())
+        ) : true;
+        const byLocation = filters.location ? (
+          h.location?.toLowerCase().includes(filters.location.toLowerCase()) ||
+          h.district?.toLowerCase().includes(filters.location.toLowerCase()) ||
+          h.address?.toLowerCase().includes(filters.location.toLowerCase())
+        ) : true;
+        const bySpec = filters.specialty ? (
+          h.specialties?.toLowerCase().includes(filters.specialty.toLowerCase()) ||
+          h.category?.toLowerCase().includes(filters.specialty.toLowerCase())
+        ) : true;
+        const byEmerg = filters.emergency_only ? !!h.emergency : true;
+        return byDistrict && byLocation && bySpec && byEmerg;
+      });
+
+      return matches.slice(0, 50);
+    } catch (e) {
+      console.error('CSV fallback failed:', e);
+      return [];
     }
   };
 
