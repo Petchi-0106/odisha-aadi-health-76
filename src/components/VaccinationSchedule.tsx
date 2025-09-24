@@ -4,13 +4,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Calendar, Clock, Syringe, Baby, Users, Shield } from "lucide-react";
+import { Calendar, Clock, Syringe, Baby, Users, Shield, Search } from "lucide-react";
 import { useState } from "react";
 import { useVaccines } from "@/hooks/useVaccines";
 
 const VaccinationSchedule = () => {
   const [childAge, setChildAge] = useState("");
   const [selectedAge, setSelectedAge] = useState("newborn");
+  const [vaccineSearch, setVaccineSearch] = useState("");
   const { data: vaccinesData, isLoading: vaccinesLoading } = useVaccines();
 
   const schedules = {
@@ -125,21 +126,57 @@ const VaccinationSchedule = () => {
                 </Card>
               </div>
 
+              {/* Vaccine Search Bar */}
+              <div className="mb-6">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+                  <Input
+                    placeholder="Search vaccines by name, disease, or age group..."
+                    value={vaccineSearch}
+                    onChange={(e) => setVaccineSearch(e.target.value)}
+                    className="pl-10"
+                  />
+                </div>
+              </div>
+
               {/* Vaccination List */}
               <div className="space-y-4">
-                <h3 className="text-xl font-semibold capitalize">{selectedAge} Vaccination Schedule</h3>
+                <h3 className="text-xl font-semibold capitalize">
+                  {vaccineSearch ? `Search Results for "${vaccineSearch}"` : `${selectedAge} Vaccination Schedule`}
+                </h3>
                 <div className="grid gap-4">
                   {vaccinesLoading ? (
                     <div className="text-center py-8">Loading vaccination data...</div>
                   ) : vaccinesData && Array.isArray(vaccinesData) && vaccinesData.length > 0 ? (
-                    // Show real vaccine data filtered by age group
+                    // Show real vaccine data filtered by age group and search term
                     vaccinesData
                       .filter((vaccine: any) => {
                         if (!vaccine || typeof vaccine !== 'object') return false;
-                        const ageGroup = vaccine.age_group || '';
-                        if (selectedAge === "newborn") return ageGroup.toLowerCase().includes("birth") || ageGroup.toLowerCase().includes("newborn");
-                        if (selectedAge === "infant") return ageGroup.toLowerCase().includes("infant") || ageGroup.toLowerCase().includes("child") || ageGroup.toLowerCase().includes("weeks") || ageGroup.toLowerCase().includes("months");
-                        if (selectedAge === "adult") return ageGroup.toLowerCase().includes("adult") || ageGroup.toLowerCase().includes("18");
+                        
+                        // Search filter
+                        if (vaccineSearch) {
+                          const searchTerm = vaccineSearch.toLowerCase();
+                          const name = (vaccine.name || '').toLowerCase();
+                          const description = (vaccine.description || '').toLowerCase();
+                          const ageGroup = (vaccine.age_group || '').toLowerCase();
+                          const disease = (vaccine.disease_prevented || '').toLowerCase();
+                          
+                          if (!name.includes(searchTerm) && 
+                              !description.includes(searchTerm) && 
+                              !ageGroup.includes(searchTerm) && 
+                              !disease.includes(searchTerm)) {
+                            return false;
+                          }
+                        }
+                        
+                        // Age group filter (only if not searching)
+                        if (!vaccineSearch) {
+                          const ageGroup = vaccine.age_group || '';
+                          if (selectedAge === "newborn") return ageGroup.toLowerCase().includes("birth") || ageGroup.toLowerCase().includes("newborn");
+                          if (selectedAge === "infant") return ageGroup.toLowerCase().includes("infant") || ageGroup.toLowerCase().includes("child") || ageGroup.toLowerCase().includes("weeks") || ageGroup.toLowerCase().includes("months");
+                          if (selectedAge === "adult") return ageGroup.toLowerCase().includes("adult") || ageGroup.toLowerCase().includes("18");
+                        }
+                        
                         return true;
                       })
                       .map((vaccination: any, index: number) => (
