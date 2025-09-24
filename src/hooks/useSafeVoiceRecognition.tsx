@@ -29,6 +29,7 @@ export const useSafeVoiceRecognition = (): VoiceRecognitionHook => {
     switch (lang) {
       case 'hi': return 'hi-IN';
       case 'ta': return 'ta-IN';
+      case 'od': return 'or-IN';  // Odia language code
       default: return 'en-IN';
     }
   };

@@ -13,6 +13,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { UserProfileModal } from "./UserProfileModal";
 import { ChatHistoryPanel } from "./ChatHistoryPanel";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { MedicalInfoPanel } from "./MedicalInfoPanel";
 import chatbotIcon from "@/assets/chatbot-icon.png";
 import { useToast } from "@/hooks/use-toast";
 
@@ -65,6 +66,7 @@ const PersonalizedAIHealthChat = () => {
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [showSidebar, setShowSidebar] = useState(false);
+  const [showMedicalInfo, setShowMedicalInfo] = useState(false);
 
   const quickQuestions = [
     t('quick.vaccination_requirements'),
@@ -169,6 +171,15 @@ const PersonalizedAIHealthChat = () => {
   };
 
   const handleVoiceToggle = () => {
+    if (!voiceSupported) {
+      toast({
+        title: "Voice Not Supported",
+        description: "Voice recognition is not supported in your browser. Please use a modern browser like Chrome or Edge.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     if (!userProfile.preferences.voiceEnabled) {
       toast({
         title: "Voice Disabled",
@@ -266,6 +277,15 @@ const PersonalizedAIHealthChat = () => {
                       <Languages className="w-3 h-3 mr-1" />
                       {getLanguageDetails(language).flag} {getLanguageDetails(language).native}
                     </Badge>
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      onClick={() => setShowMedicalInfo(true)}
+                      className="text-white hover:bg-white/20" 
+                      title="View Complete Health Information"
+                    >
+                      <User className="w-4 h-4" />
+                    </Button>
                     <UserProfileModal>
                       <Button variant="ghost" size="sm" className="text-white hover:bg-white/20" title={t('button.profile')}>
                         <Settings className="w-4 h-4" />
@@ -540,15 +560,20 @@ const PersonalizedAIHealthChat = () => {
                         {userProfile.emergencyContact.phone}
                       </Button>
                     </div>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-};
+                   )}
+                 </div>
+               </CardContent>
+             </Card>
+           </motion.div>
+         </div>
+         
+         <MedicalInfoPanel 
+           isOpen={showMedicalInfo}
+           onClose={() => setShowMedicalInfo(false)}
+         />
+       </div>
+     </section>
+   );
+ };
 
 export default PersonalizedAIHealthChat;

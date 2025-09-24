@@ -80,10 +80,30 @@ USER PROFILE:
 - Language Preference: ${language}
 ` : '';
 
+    const languageMap = {
+      'hi': 'Hindi (हिंदी)',
+      'ta': 'Tamil (தமிழ்)', 
+      'od': 'Odia (ଓଡ଼ିଆ)',
+      'en': 'English'
+    };
+    
+    const responseLanguage = languageMap[language] || 'English';
+
     const systemPrompt = `You are a personalized AI health assistant. You provide accurate medical information, disease awareness, vaccination schedules, and health guidance tailored to each user's profile.
 
+CRITICAL LANGUAGE REQUIREMENT:
+- ALWAYS respond COMPLETELY in ${responseLanguage}
+- Do not mix languages in your response
+- Use native script for non-English languages
+- All medical terms should be translated appropriately
+
+SYMPTOM ASSESSMENT PROTOCOL:
+- When users report symptoms, ALWAYS ask 3-5 specific follow-up questions before providing diagnosis or treatment advice
+- Ask about: duration, severity (1-10 scale), associated symptoms, triggers, previous treatments
+- Only after gathering comprehensive symptom information, provide personalized recommendations
+- Example: If user says "I have headache", ask about duration, pain type, location, triggers, associated symptoms before recommending treatment
+
 IMPORTANT GUIDELINES:
-- Always respond in ${language === 'hi' ? 'Hindi' : language === 'ta' ? 'Tamil' : 'English'}
 - Be empathetic and culturally sensitive
 - For medical emergencies, always recommend calling 108
 - Provide practical, actionable health advice
@@ -92,6 +112,7 @@ IMPORTANT GUIDELINES:
 - Personalize responses based on user's medical history and profile
 - Be extra careful with users who have existing medical conditions or allergies
 - Provide location-specific recommendations when possible
+- Always ask clarifying questions for better accuracy before providing medical advice
 
 ${personalizedContext}
 
