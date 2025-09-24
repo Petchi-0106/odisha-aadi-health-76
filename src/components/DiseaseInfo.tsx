@@ -2,12 +2,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AlertTriangle, Thermometer, Droplets, Bug, Zap } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { AlertTriangle, Thermometer, Droplets, Bug, Zap, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
 import { useHealthNews, useOutbreaks } from "@/hooks/useHealthNews";
+import { useState } from "react";
 
 const DiseaseInfo = () => {
   const { data: healthNews, isLoading: newsLoading } = useHealthNews();
   const { data: outbreaks, isLoading: outbreaksLoading } = useOutbreaks();
+  const [expandedNews, setExpandedNews] = useState<number | null>(null);
 
   const diseases = [
     {
@@ -137,9 +140,75 @@ const DiseaseInfo = () => {
                         </ul>
                       </div>
 
-                      <Button variant="outline" size="sm" className="w-full">
-                        View Complete Information
-                      </Button>
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button variant="outline" size="sm" className="w-full">
+                            View Complete Information
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+                          <DialogHeader>
+                            <DialogTitle className="flex items-center gap-2">
+                              <disease.icon className={`w-6 h-6 ${getSeverityColor(disease.severity)}`} />
+                              {disease.name}
+                              <Badge className={getSeverityBadge(disease.severity)}>
+                                {disease.severity} Risk
+                              </Badge>
+                            </DialogTitle>
+                            <DialogDescription>
+                              {disease.category} • {disease.prevalence}
+                            </DialogDescription>
+                          </DialogHeader>
+                          
+                          <div className="space-y-6 pt-4">
+                            <div>
+                              <h4 className="font-semibold text-lg mb-3 text-health-emergency flex items-center gap-2">
+                                <AlertTriangle className="w-5 h-5" />
+                                Symptoms
+                              </h4>
+                              <ul className="space-y-2">
+                                {disease.symptoms.map((symptom, i) => (
+                                  <li key={i} className="flex items-start">
+                                    <span className="mr-3 mt-1 w-1.5 h-1.5 bg-health-emergency rounded-full"></span>
+                                    <span className="text-muted-foreground">{symptom}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                            
+                            <div>
+                              <h4 className="font-semibold text-lg mb-3 text-health-secondary flex items-center gap-2">
+                                <Zap className="w-5 h-5" />
+                                Prevention
+                              </h4>
+                              <ul className="space-y-2">
+                                {disease.prevention.map((tip, i) => (
+                                  <li key={i} className="flex items-start">
+                                    <span className="mr-3 mt-1 w-1.5 h-1.5 bg-health-secondary rounded-full"></span>
+                                    <span className="text-muted-foreground">{tip}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div>
+                              <h4 className="font-semibold text-lg mb-3 text-health-primary">
+                                Treatment
+                              </h4>
+                              <p className="text-muted-foreground bg-muted/50 p-4 rounded-lg">
+                                {disease.treatment}
+                              </p>
+                            </div>
+
+                            <div className="bg-health-emergency/10 p-4 rounded-lg border border-health-emergency/20">
+                              <p className="text-sm font-medium text-health-emergency">
+                                ⚠️ Important: This information is for educational purposes only. 
+                                Always consult a healthcare professional for proper diagnosis and treatment.
+                              </p>
+                            </div>
+                          </div>
+                        </DialogContent>
+                      </Dialog>
                     </CardContent>
                   </Card>
                 ))}
@@ -171,10 +240,42 @@ const DiseaseInfo = () => {
                               )}
                             </div>
                             <h3 className="text-lg font-semibold mb-2">{news.title}</h3>
-                            <p className="text-muted-foreground">{news.description}</p>
+                            <p className="text-muted-foreground">
+                              {expandedNews === index ? 
+                                news.description : 
+                                `${news.description.slice(0, 150)}${news.description.length > 150 ? '...' : ''}`
+                              }
+                            </p>
+                            {expandedNews === index && (
+                              <div className="mt-4 p-4 bg-muted/30 rounded-lg">
+                                <p className="text-sm text-muted-foreground">
+                                  For more detailed information and updates, contact your local health authorities 
+                                  or visit the nearest healthcare facility.
+                                </p>
+                                <div className="mt-3 text-sm">
+                                  <span className="font-semibold">Emergency Contact: </span>
+                                  <a href="tel:108" className="text-health-emergency hover:underline">108</a>
+                                </div>
+                              </div>
+                            )}
                           </div>
-                          <Button variant="outline" size="sm">
-                            Read More
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => setExpandedNews(expandedNews === index ? null : index)}
+                            className="flex items-center gap-1"
+                          >
+                            {expandedNews === index ? (
+                              <>
+                                Show Less
+                                <ChevronUp className="w-4 h-4" />
+                              </>
+                            ) : (
+                              <>
+                                Read More
+                                <ChevronDown className="w-4 h-4" />
+                              </>
+                            )}
                           </Button>
                         </div>
                       </CardContent>
