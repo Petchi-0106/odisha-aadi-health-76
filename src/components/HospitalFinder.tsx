@@ -3,12 +3,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Search, MapPin, Phone, Ambulance, Clock, Star, ArrowLeft, Home, Filter, SortAsc } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Search, MapPin, Phone, Ambulance, Clock, Star, ArrowLeft, Home, Filter, SortAsc, Map } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import Header from "./Header";
+import HospitalsMap from "./HospitalsMap";
 
 interface Hospital {
   name: string;
@@ -157,7 +159,7 @@ const HospitalFinder = () => {
                 <div>
                   <label className="block text-sm font-medium mb-2">Location/District</label>
                   <Input
-                    placeholder="e.g., New York, California"
+                    placeholder="e.g., Delhi, Mumbai, Chennai"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                   />
@@ -165,7 +167,7 @@ const HospitalFinder = () => {
                 <div>
                   <label className="block text-sm font-medium mb-2">District</label>
                   <Input
-                    placeholder="e.g., Manhattan, Brooklyn"
+                    placeholder="e.g., Central Delhi, Andheri"
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
                   />
@@ -173,7 +175,7 @@ const HospitalFinder = () => {
                 <div>
                   <label className="block text-sm font-medium mb-2">Specialty</label>
                   <Input
-                    placeholder="e.g., Cardiology, Emergency"
+                    placeholder="e.g., Eye Care, Dental, Cancer"
                     value={specialty}
                     onChange={(e) => setSpecialty(e.target.value)}
                   />
@@ -233,9 +235,24 @@ const HospitalFinder = () => {
                   <span>Sort by Distance</span>
                 </Button>
               </div>
+
+              {/* Tabs for List and Map View */}
+              <Tabs defaultValue="list" className="w-full">
+                <TabsList className="grid w-full grid-cols-2 mb-6">
+                  <TabsTrigger value="list" className="flex items-center gap-2">
+                    <Filter className="w-4 h-4" />
+                    List View
+                  </TabsTrigger>
+                  <TabsTrigger value="map" className="flex items-center gap-2">
+                    <Map className="w-4 h-4" />
+                    Map View
+                  </TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="list" className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {hospitals.map((hospital, index) => (
+                    {hospitals.map((hospital, index) => (
                   <motion.div
                     key={index}
                     initial={{ opacity: 0, y: 20 }}
@@ -337,13 +354,24 @@ const HospitalFinder = () => {
                       </Badge>
                     )}
                   </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+                    </Card>
+                  </motion.div>
+                ))}
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="map" className="space-y-4">
+                  <HospitalsMap 
+                    hospitals={hospitals} 
+                    onHospitalSelect={(hospital) => {
+                      toast.success(`Selected: ${hospital.name}`);
+                    }}
+                  />
+                </TabsContent>
+              </Tabs>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Empty State */}
         {hospitals.length === 0 && !loading && (
