@@ -270,31 +270,53 @@ function filterHospitals(hospitals: Hospital[], filters: {
   state?: string
 }): Hospital[] {
   return hospitals.filter(hospital => {
-    // Filter by state (case insensitive)
-    if (filters.state && !hospital.state.toLowerCase().includes(filters.state.toLowerCase())) {
+    // Filter by state (case insensitive) - only if state is specifically provided
+    if (filters.state && filters.state.trim() && 
+        !hospital.state.toLowerCase().includes(filters.state.toLowerCase())) {
       return false
     }
 
-    // Filter by district (case insensitive)
-    if (filters.district && 
-        !hospital.district.toLowerCase().includes(filters.district.toLowerCase()) &&
-        !hospital.location.toLowerCase().includes(filters.district.toLowerCase())) {
-      return false
+    // Filter by district/location (case insensitive) - more flexible matching
+    let locationMatch = true
+    if (filters.district && filters.district.trim()) {
+      locationMatch = hospital.district.toLowerCase().includes(filters.district.toLowerCase()) ||
+                     hospital.location.toLowerCase().includes(filters.district.toLowerCase()) ||
+                     hospital.address.toLowerCase().includes(filters.district.toLowerCase()) ||
+                     hospital.name.toLowerCase().includes(filters.district.toLowerCase())
     }
 
-    // Filter by location (case insensitive, search in location field)
-    if (filters.location && 
-        !hospital.location.toLowerCase().includes(filters.location.toLowerCase()) &&
-        !hospital.district.toLowerCase().includes(filters.location.toLowerCase()) &&
-        !hospital.address.toLowerCase().includes(filters.location.toLowerCase())) {
-      return false
+    if (filters.location && filters.location.trim()) {
+      locationMatch = locationMatch && (
+        hospital.location.toLowerCase().includes(filters.location.toLowerCase()) ||
+        hospital.district.toLowerCase().includes(filters.location.toLowerCase()) ||
+        hospital.address.toLowerCase().includes(filters.location.toLowerCase()) ||
+        hospital.state.toLowerCase().includes(filters.location.toLowerCase())
+      )
     }
 
-    // Filter by specialty (case insensitive)
-    if (filters.specialty && 
-        !hospital.specialties.toLowerCase().includes(filters.specialty.toLowerCase()) &&
-        !hospital.category.toLowerCase().includes(filters.specialty.toLowerCase())) {
-      return false
+    if (!locationMatch) return false
+
+    // Enhanced specialty filtering - include general hospitals for most specialties
+    if (filters.specialty && filters.specialty.trim()) {
+      const specialtyLower = filters.specialty.toLowerCase()
+      const commonSpecialties = ['cardiology', 'orthopedics', 'neurology', 'pediatrics', 'gynecology', 'dermatology', 'psychiatry', 'urology']
+      
+      // If searching for a common specialty, include general hospitals too
+      const isCommonSpecialty = commonSpecialties.some(s => specialtyLower.includes(s))
+      
+      const specialtyMatch = hospital.specialties.toLowerCase().includes(specialtyLower) ||
+                            hospital.category.toLowerCase().includes(specialtyLower) ||
+                            hospital.name.toLowerCase().includes(specialtyLower) ||
+                            (isCommonSpecialty && (
+                              hospital.category.toLowerCase().includes('hospital') ||
+                              hospital.category.toLowerCase().includes('general') ||
+                              hospital.specialties.toLowerCase().includes('general') ||
+                              hospital.specialties.toLowerCase().includes('medicine') ||
+                              hospital.care_type.toLowerCase().includes('multi') ||
+                              hospital.care_type.toLowerCase().includes('super')
+                            ))
+      
+      if (!specialtyMatch) return false
     }
 
     // Filter for emergency services only
@@ -302,7 +324,7 @@ function filterHospitals(hospitals: Hospital[], filters: {
       return false
     }
 
-    // Must have at least name and some contact info
+    // Must have at least name
     if (!hospital.name || hospital.name.trim() === '') {
       return false
     }

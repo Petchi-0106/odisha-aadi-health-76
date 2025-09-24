@@ -1,16 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Search, MapPin, Phone, Ambulance, Clock, Star, ArrowLeft, Home, Filter, SortAsc, Map } from "lucide-react";
+import { Search, MapPin, Phone, Ambulance, Clock, Star, ArrowLeft, Home, Filter, SortAsc, Map, Mic, MicOff } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import Header from "./Header";
 import HospitalsMap from "./HospitalsMap";
+import { useVoiceRecognition } from "@/hooks/useVoiceRecognition";
+import { useSafeLanguage } from "@/contexts/SafeLanguageContext";
 
 interface Hospital {
   name: string;
@@ -38,9 +40,39 @@ const HospitalFinder = () => {
   const [hospitals, setHospitals] = useState<Hospital[]>([]);
   const [loading, setLoading] = useState(false);
   const [emergencyOnly, setEmergencyOnly] = useState(false);
+  const [activeSearchField, setActiveSearchField] = useState<'location' | 'district' | 'specialty' | null>(null);
 
   const location = useLocation();
   const isStandalone = location.pathname === '/hospitals';
+  const { language } = useSafeLanguage();
+
+  const { 
+    isListening, 
+    transcript, 
+    startListening, 
+    stopListening, 
+    clearTranscript,
+    isSupported: voiceSupported 
+  } = useVoiceRecognition();
+
+  // Handle voice transcript
+  useEffect(() => {
+    if (transcript && !isListening && activeSearchField) {
+      switch (activeSearchField) {
+        case 'location':
+          setSearchQuery(transcript);
+          break;
+        case 'district':
+          setDistrict(transcript);
+          break;
+        case 'specialty':
+          setSpecialty(transcript);
+          break;
+      }
+      clearTranscript();
+      setActiveSearchField(null);
+    }
+  }, [transcript, isListening, activeSearchField, clearTranscript]);
 
   const searchHospitals = async () => {
     if (!searchQuery && !district && !specialty) {
@@ -207,7 +239,18 @@ const HospitalFinder = () => {
         ) : true;
         const bySpec = filters.specialty ? (
           h.specialties?.toLowerCase().includes(filters.specialty.toLowerCase()) ||
-          h.category?.toLowerCase().includes(filters.specialty.toLowerCase())
+          h.category?.toLowerCase().includes(filters.specialty.toLowerCase()) ||
+          h.name?.toLowerCase().includes(filters.specialty.toLowerCase()) ||
+          // Include general hospitals for common medical specialties
+          (filters.specialty && ['cardiology', 'orthopedics', 'neurology', 'pediatrics', 'gynecology', 'dermatology', 'psychiatry', 'urology', 'oncology', 'medicine'].some(s => 
+            filters.specialty.toLowerCase().includes(s) && (
+              h.category?.toLowerCase().includes('hospital') ||
+              h.specialties?.toLowerCase().includes('general') ||
+              h.specialties?.toLowerCase().includes('medicine') ||
+              h.care_type?.toLowerCase().includes('multi') ||
+              h.care_type?.toLowerCase().includes('super')
+            )
+          ))
         ) : true;
         const byEmerg = filters.emergency_only ? !!h.emergency : true;
         return byDistrict && byLocation && bySpec && byEmerg;
@@ -301,30 +344,124 @@ const HospitalFinder = () => {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-sm font-medium mb-2">Location/District</label>
-                  <Input
-                    placeholder="e.g., Delhi, Mumbai, Chennai"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                  />
+                  <div className="flex gap-2">
+                    <Input
+                      placeholder="e.g., Delhi, Mumbai, Chennai"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="flex-1"
+                    />
+                    {voiceSupported && (
+                      <Button
+                        variant={isListening && activeSearchField === 'location' ? "destructive" : "outline"}
+                        size="icon"
+                        onClick={() => {
+                          if (isListening && activeSearchField === 'location') {
+                            stopListening();
+                            setActiveSearchField(null);
+                          } else {
+                            setActiveSearchField('location');
+                            startListening();
+                          }
+                        }}
+                        title="Voice input for location"
+                      >
+                        {isListening && activeSearchField === 'location' ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                      </Button>
+                    )}
+                  </div>
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-2">District</label>
-                  <Input
-                    placeholder="e.g., Central Delhi, Andheri"
-                    value={district}
-                    onChange={(e) => setDistrict(e.target.value)}
-                  />
+                  <div className="flex gap-2">
+                    <Input
+                      placeholder="e.g., Central Delhi, Andheri"
+                      value={district}
+                      onChange={(e) => setDistrict(e.target.value)}
+                      className="flex-1"
+                    />
+                    {voiceSupported && (
+                      <Button
+                        variant={isListening && activeSearchField === 'district' ? "destructive" : "outline"}
+                        size="icon"
+                        onClick={() => {
+                          if (isListening && activeSearchField === 'district') {
+                            stopListening();
+                            setActiveSearchField(null);
+                          } else {
+                            setActiveSearchField('district');
+                            startListening();
+                          }
+                        }}
+                        title="Voice input for district"
+                      >
+                        {isListening && activeSearchField === 'district' ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                      </Button>
+                    )}
+                  </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2">Specialty</label>
-                  <Input
-                    placeholder="e.g., Eye Care, Dental, Cancer"
-                    value={specialty}
-                    onChange={(e) => setSpecialty(e.target.value)}
-                  />
+                  <label className="block text-sm font-medium mb-2">Medical Specialty</label>
+                  <div className="flex gap-2">
+                    <Input
+                      placeholder="e.g., Cardiology, Orthopedics, Neurology"
+                      value={specialty}
+                      onChange={(e) => setSpecialty(e.target.value)}
+                      className="flex-1"
+                    />
+                    {voiceSupported && (
+                      <Button
+                        variant={isListening && activeSearchField === 'specialty' ? "destructive" : "outline"}
+                        size="icon"
+                        onClick={() => {
+                          if (isListening && activeSearchField === 'specialty') {
+                            stopListening();
+                            setActiveSearchField(null);
+                          } else {
+                            setActiveSearchField('specialty');
+                            startListening();
+                          }
+                        }}
+                        title="Voice input for specialty"
+                      >
+                        {isListening && activeSearchField === 'specialty' ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                      </Button>
+                    )}
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Search includes all general hospitals for common specialties
+                  </p>
                 </div>
               </div>
               
+              {/* Voice Recognition Status */}
+              <AnimatePresence>
+                {isListening && activeSearchField && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    className="p-3 bg-health-primary/10 border border-health-primary/20 rounded-lg"
+                  >
+                    <div className="flex items-center space-x-2">
+                      <motion.div
+                        animate={{ scale: [1, 1.2, 1] }}
+                        transition={{ duration: 1, repeat: Infinity }}
+                        className="w-2 h-2 bg-health-primary rounded-full"
+                      />
+                      <span className="text-sm text-health-primary font-medium">
+                        Listening for {activeSearchField}... Speak now!
+                      </span>
+                    </div>
+                    {transcript && (
+                      <p className="text-xs text-muted-foreground mt-1 italic">
+                        "{transcript}"
+                      </p>
+                    )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
               <div className="flex items-center gap-4 flex-wrap">
                 <label className="flex items-center space-x-2">
                   <input
